@@ -1,0 +1,29 @@
+name: Check series codes
+
+on:
+  push:
+    paths:
+      - "verify/verify.py"
+      - ".github/workflows/verify.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python verify/verify.py
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add verify/results.json verify/results.md
+          git commit -m "Series check results" || echo "No changes"
+          git push
