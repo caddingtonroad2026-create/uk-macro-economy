@@ -48,8 +48,10 @@ def get(url, **kw):
 # ---------------------------------------------------------------- sources
 
 ONS_URI = {
-    "IHYQ": "/economy/grossdomesticproductgdp/timeseries/ihyq/qna",
-    "IHYR": "/economy/grossdomesticproductgdp/timeseries/ihyr/qna",
+    "IHYQ": ["/economy/grossdomesticproductgdp/timeseries/ihyq/qna",
+             "/economy/grossdomesticproductgdp/timeseries/ihyq/pn2"],
+    "IHYR": ["/economy/grossdomesticproductgdp/timeseries/ihyr/qna",
+             "/economy/grossdomesticproductgdp/timeseries/ihyr/pn2"],
     "ECY2": "/economy/grossdomesticproductgdp/timeseries/ecy2/mgdp",
     "S2KU": "/economy/economicoutputandproductivity/output/timeseries/s2ku/ios1",
     "K222": "/economy/economicoutputandproductivity/output/timeseries/k222/diop",
@@ -70,7 +72,8 @@ ONS_URI = {
     "J5EK": "/businessindustryandtrade/retailindustry/timeseries/j5ek/drsi",
     "NRJS": "/economy/grossdomesticproductgdp/timeseries/nrjs/ukea",
     "IKBJ": "/economy/nationalaccounts/balanceofpayments/timeseries/ikbj/mret",
-    "N3Y8": "/economy/grossdomesticproductgdp/timeseries/n3y8/qna",
+    "N3Y8": ["/economy/grossdomesticproductgdp/timeseries/n3y8/qna",
+             "/economy/grossdomesticproductgdp/timeseries/n3y8/pn2"],
     "AGLX": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/aglx/unem",
 }
 
@@ -88,7 +91,24 @@ def ons_date(s):
 
 
 def ons_series(cdid):
-    uri = ONS_URI.get(cdid) or ons_lookup(cdid)
+    """Fetch a series; where several datasets carry it, keep the one with the latest data."""
+    uris = ONS_URI.get(cdid) or ons_lookup(cdid)
+    if isinstance(uris, str):
+        return ons_series_one(cdid, uris)
+    best = None
+    for u in uris:
+        try:
+            s = ons_series_one(cdid, u)
+        except Exception:  # noqa: BLE001
+            continue
+        if best is None or (s["points"][-1][0], s["released"]) > (best["points"][-1][0], best["released"]):
+            best = s
+    if best is None:
+        raise RuntimeError(f"No dataset returned {cdid}")
+    return best
+
+
+def ons_series_one(cdid, uri):
     j = get(f"https://www.ons.gov.uk{uri}/data").json()
     for freq in ("months", "quarters", "years"):
         obs = j.get(freq) or []
@@ -276,7 +296,8 @@ def mhclg_120():
     url = govuk_attachment("/government/statistical-data-sets/live-tables-on-net-supply-of-housing", "Table 120")
     df = read_sheet(url, "LT120_rounded")
     rows = df.fillna("").values.tolist()
-    h = next(i for i, r in enumerate(rows) if str(r[0]).strip().lower().startswith("components of net"))
+    h = next(i for i, r in enumerate(rows) if str(r[0]).strip().lower().startswith("components of net")
+             and sum(1 for x in r if str(x).strip()) >= 3)
     hdr = rows[h]
     labels = [str(r[0]).strip().lower() for r in rows[h + 1:]]
     idx = next((i for i, t in enumerate(labels) if t.startswith("net additional") or t.startswith("net additions")),
@@ -377,11 +398,23 @@ def construction():
     h = next(i for i, r in enumerate(rows) if str(r[0]).strip().lower() == "time period")
     cols = [str(c).strip().lower() for c in rows[h]]
     ai = next(i for i, c in enumerate(cols) if c.startswith("all work"))
-    code_row = next(r for r in rows[h + 1:h + 5] if "identifier" in str(r[0]).lower())
-    cdid = str(code_row[ai]).strip()
-    s = ons_series_uri(ons_lookup(cdid))
-    s["cdid"] = cdid
-    return s
+    pts, seen = [], []
+    for r in rows[h + 1:]:
+        lab = str(r[0]).split("[")[0].strip()
+        if len(seen) < 40:
+            seen.append(lab)
+        d = None
+        for f in ("%Y %b", "%b %Y", "%Y %B", "%B %Y", "%Y-%m-%d %H:%M:%S", "%Y-%m"):
+            try:
+                d = datetime.strptime(lab.title() if "%b" in f or "%B" in f else lab, f).date()
+                break
+            except ValueError:
+                continue
+        if d and num(r[ai]) is not None:
+            pts.append([d.replace(day=1).isoformat(), num(r[ai])])
+    if len(pts) < 24:
+        raise RuntimeError(f"No monthly rows parsed; first periods seen: {seen[-15:]}")
+    return {"points": pts, "freq": "M", "url": page}
 
 
 def ons_series_uri(uri):
@@ -815,6 +848,8 @@ def fmt(v, unit, dec):
         return f"{sign}{s}"
     if unit == "k":
         return f"{sign}{s}k"
+    if unit == "m":
+        return f"{sign}{s}m"
     return f"{sign}{s}"
 
 
@@ -901,6 +936,8 @@ def main():
         else:
             try:
                 series, meta = ch["build"]()
+                if not any(x["points"] for x in series):
+                    raise RuntimeError("No data points returned")
                 freq = (meta or {}).get("freq") or "M"
                 rec["freq"] = freq
                 rec["series"] = series
