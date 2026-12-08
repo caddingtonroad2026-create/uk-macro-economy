@@ -70,7 +70,7 @@ ONS_URI = {
     "J5EK": "/businessindustryandtrade/retailindustry/timeseries/j5ek/drsi",
     "NRJS": "/economy/grossdomesticproductgdp/timeseries/nrjs/ukea",
     "IKBJ": "/economy/nationalaccounts/balanceofpayments/timeseries/ikbj/mret",
-    "N3Y6": "/economy/grossdomesticproductgdp/timeseries/n3y6/qna",
+    "N3Y8": "/economy/grossdomesticproductgdp/timeseries/n3y8/qna",
     "AGLX": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/aglx/unem",
 }
 
@@ -88,7 +88,7 @@ def ons_date(s):
 
 
 def ons_series(cdid):
-    uri = ONS_URI[cdid]
+    uri = ONS_URI.get(cdid) or ons_lookup(cdid)
     j = get(f"https://www.ons.gov.uk{uri}/data").json()
     for freq in ("months", "quarters", "years"):
         obs = j.get(freq) or []
@@ -111,6 +111,26 @@ def ons_series(cdid):
                 "url": f"https://www.ons.gov.uk{uri}",
             }
     raise RuntimeError(f"No observations for {cdid}")
+
+
+def ons_lookup(cdid, dataset=None):
+    r = get("https://api.beta.ons.gov.uk/v1/search", params={"content_type": "timeseries", "cdids": cdid.lower()})
+    uris = [i.get("uri") for i in r.json().get("items", []) if i.get("uri")]
+    if dataset:
+        uris = [u for u in uris if u.lower().endswith("/" + dataset.lower())] or uris
+    if not uris:
+        raise RuntimeError(f"No ONS series found for {cdid}")
+    return uris[0]
+
+
+def ons_dataset_file(uri):
+    """Latest downloadable file of an ONS dataset page."""
+    j = get(f"https://www.ons.gov.uk{uri}/data").json()
+    eds = j.get("datasets") or []
+    target = eds[0]["uri"] if eds else uri + "/current"
+    jj = get(f"https://www.ons.gov.uk{target}/data").json()
+    f = jj["downloads"][0]["file"]
+    return f"https://www.ons.gov.uk/file?uri={target}/{f}", f"https://www.ons.gov.uk{uri}"
 
 
 def boe_series(code):
@@ -258,13 +278,153 @@ def mhclg_120():
     rows = df.fillna("").values.tolist()
     h = next(i for i, r in enumerate(rows) if str(r[0]).strip().lower().startswith("components of net"))
     hdr = rows[h]
-    row = next(r for r in rows[h + 1:] if str(r[0]).strip().lower().startswith("net additional dwellings"))
+    labels = [str(r[0]).strip().lower() for r in rows[h + 1:]]
+    idx = next((i for i, t in enumerate(labels) if t.startswith("net additional") or t.startswith("net additions")),
+               None)
+    if idx is None:
+        idx = next(i for i, t in enumerate(labels) if "net additional" in t or "total net" in t)
+    row = rows[h + 1 + idx]
     pts = []
     for c, v in zip(hdr[1:], row[1:]):
         y = str(c).split("[")[0].strip()
         if len(y) >= 7 and y[4] == "-" and num(v) is not None:
             pts.append([f"{int(y[:4])}-04-01", round(num(v) / 1000, 1)])
     return {"points": pts, "url": url}
+
+
+def pipr():
+    url, page = ons_dataset_file(
+        "/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics")
+    df = read_sheet(url, "Table 1")
+    rows = df.fillna("").values.tolist()
+    h = next(i for i, r in enumerate(rows) if str(r[0]).strip().lower() == "time period")
+    cols = [str(c).strip().lower() for c in rows[h]]
+    ai, ci, pi = cols.index("area code"), cols.index("annual change"), cols.index("rental price")
+    yoy, price = [], []
+    for r in rows[h + 1:]:
+        if str(r[ai]).strip() != "K02000001":
+            continue
+        d = str(r[0])[:7] + "-01"
+        if num(r[ci]) is not None:
+            yoy.append([d, round(num(r[ci]), 2)])
+        if num(r[pi]) is not None:
+            price.append([d, num(r[pi])])
+    return {"yoy": yoy, "price": price, "url": page}
+
+
+def payrolled():
+    url, page = ons_dataset_file("/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/"
+                                 "realtimeinformationstatisticsreferencetableseasonallyadjusted")
+    df = read_sheet(url, "1. Payrolled employees (UK)")
+    rows = df.fillna("").values.tolist()
+    h = next(i for i, r in enumerate(rows) if str(r[0]).strip().lower() == "date")
+    pts = []
+    for r in rows[h + 1:]:
+        try:
+            d = datetime.strptime(str(r[0]).split("[")[0].strip(), "%B %Y").date().isoformat()
+        except ValueError:
+            continue
+        if num(r[1]) is not None:
+            pts.append([d, round(num(r[1]) / 1e6, 3)])
+    return {"points": pts, "url": page}
+
+
+def affordability():
+    url, page = ons_dataset_file("/peoplepopulationandcommunity/housing/datasets/"
+                                 "ratioofhousepricetoresidencebasedearningslowerquartileandmedian")
+    df = read_sheet(url, "1c")
+    rows = df.fillna("").values.tolist()
+    h = next(i for i, r in enumerate(rows) if str(r[0]).strip().lower() == "code")
+    row = next(r for r in rows[h + 1:] if str(r[0]).strip() == "K04000001")
+    pts = []
+    for c, v in zip(rows[h][2:], row[2:]):
+        y = num(c)
+        if y and num(v) is not None:
+            pts.append([f"{int(y)}-01-01", num(v)])
+    return {"points": pts, "url": page}
+
+
+def uk_housebuilding():
+    url, page = ons_dataset_file("/peoplepopulationandcommunity/housing/datasets/"
+                                 "ukhousebuildingpermanentdwellingsstartedandcompleted")
+    df = read_sheet(url, "1a")
+    rows = df.fillna("").values.tolist()
+    h = next(i for i, r in enumerate(rows) if any(str(x).strip().lower() == "period" for x in r))
+    cols = [str(c).strip().lower() for c in rows[h]]
+    pc = cols.index("period")
+    si, ci = cols.index("started - all dwellings"), cols.index("completed - all dwellings")
+    qmap = {"jan": 1, "apr": 4, "jul": 7, "oct": 10}
+    st, co = [], []
+    for r in rows[h + 1:]:
+        cells = [str(x).strip() for x in r]
+        lab = next((x for x in cells[:2] if "-" in x and x[:3].lower() in qmap), "")
+        if not lab:
+            continue
+        y = int(lab.split()[-1])
+        d = f"{y}-{qmap[lab[:3].lower()]:02d}-01"
+        off = cells.index(lab) - pc
+        if num(r[si + off]) is not None:
+            st.append([d, num(r[si + off])])
+        if num(r[ci + off]) is not None:
+            co.append([d, num(r[ci + off])])
+    return {"starts": st, "completions": co, "url": page}
+
+
+def construction():
+    url, page = ons_dataset_file("/businessindustryandtrade/constructionindustry/datasets/outputintheconstructionindustry")
+    df = read_sheet(url, "Table 1a")
+    rows = df.fillna("").values.tolist()
+    h = next(i for i, r in enumerate(rows) if str(r[0]).strip().lower() == "time period")
+    cols = [str(c).strip().lower() for c in rows[h]]
+    ai = next(i for i, c in enumerate(cols) if c.startswith("all work"))
+    code_row = next(r for r in rows[h + 1:h + 5] if "identifier" in str(r[0]).lower())
+    cdid = str(code_row[ai]).strip()
+    s = ons_series_uri(ons_lookup(cdid))
+    s["cdid"] = cdid
+    return s
+
+
+def ons_series_uri(uri):
+    j = get(f"https://www.ons.gov.uk{uri}/data").json()
+    pts = []
+    for o in j.get("months") or []:
+        v = num(o.get("value"))
+        if v is not None:
+            pts.append([ons_date(o["date"]), v])
+    if not pts:
+        raise RuntimeError(f"No monthly observations at {uri}")
+    return {"points": pts, "freq": "M", "url": f"https://www.ons.gov.uk{uri}",
+            "released": (j.get("description", {}).get("releaseDate") or "")[:10]}
+
+
+def oecd_gdp():
+    c = "+".join(COUNTRIES)
+    key = ".".join(["Q", "Y", c, "", "", "B1GQ", "", "", "", "", "", "", ""])
+    url = ("https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,/"
+           + key + "?startPeriod=2006-Q1&format=csvfilewithlabels")
+    r = get(url)
+    r.raise_for_status()
+    rows = list(csv.DictReader(io.StringIO(r.text)))
+    trans = sorted({row.get("TRANSFORMATION") for row in rows})
+    pick = "GY" if "GY" in trans else None
+    if not pick:
+        raise RuntimeError(f"No year-on-year transformation; found {trans}")
+    series = {}
+    for row in rows:
+        if row.get("TRANSFORMATION") != pick:
+            continue
+        v = num(row.get("OBS_VALUE"))
+        tp = row.get("TIME_PERIOD", "")
+        if v is None or "-Q" not in tp:
+            continue
+        y, q = tp.split("-Q")
+        series.setdefault(row["REF_AREA"], {})[f"{y}-{(int(q) - 1) * 3 + 1:02d}-01"] = v
+    out = [{"name": n, "points": sorted(series[k].items()), "style": "line"} for k, n in COUNTRIES.items()
+           if k in series]
+    out = [{**o, "points": [list(p) for p in o["points"]]} for o in out]
+    if not out:
+        raise RuntimeError("OECD returned no GDP rows")
+    return out, {"url": url.split("?")[0], "freq": "Q"}
 
 
 COUNTRIES = {"GBR": "UK", "USA": "US", "EA20": "Euro area", "DEU": "Germany", "FRA": "France",
@@ -458,6 +618,38 @@ def b_starts():
         {"url": s["url"], "freq": "Q"}
 
 
+def b_rents():
+    s = b_cached("PIPR", pipr)
+    return [one("Annual change", s["yoy"])], {"url": s["url"]}
+
+
+def b_rentsvprices():
+    s, h = b_cached("PIPR", pipr), lr()
+    return [one("Private rents", s["yoy"]), one("House prices", h["yoy"])], {"url": s["url"]}
+
+
+def b_payroll():
+    s = payrolled()
+    return [one("Payrolled employees", s["points"])], {"url": s["url"]}
+
+
+def b_afford():
+    s = affordability()
+    return [one("Median price to median earnings", s["points"])], {"url": s["url"], "freq": "A"}
+
+
+def b_startsuk():
+    s = uk_housebuilding()
+    return [one("Starts", rolling_sum(s["starts"])), one("Completions", rolling_sum(s["completions"]))], \
+        {"url": s["url"], "freq": "Q"}
+
+
+def b_construction():
+    s = construction()
+    return [one("3 months on previous 3 months", g3m3m(s["points"]), "bar"),
+            one("Year on year", growth(s["points"], 12))], s
+
+
 def b_netadd():
     s = mhclg_120()
     return [one("Net additional dwellings", s["points"], "bar")], {"url": s["url"], "freq": "FY"}
@@ -482,10 +674,10 @@ CHARTS = [
       b_g("S2KU", "Services"), kind="barline"),
     C("production", "growth", "Industrial production", "%", "Growth, chained volume, SA", 3, "ONS", "K222",
       b_g("K222", "Production"), kind="barline"),
-    C("construction", "growth", "Construction output", "%", "Growth, volume, SA", 3, "ONS", "To find",
-      pending="Series code being confirmed"),
-    C("gdphead", "growth", "Real GDP per head", "%", "Year on year, chained volume, SA", 5, "ONS", "N3Y6",
-      lambda: ons_one("N3Y6", "GDP per head")),
+    C("construction", "growth", "Construction output", "%", "Growth, all work, chained volume, SA, Great Britain", 3,
+      "ONS", "All work index", b_construction, kind="barline"),
+    C("gdphead", "growth", "Real GDP per head", "%", "Year on year, chained volume, SA", 5, "ONS", "N3Y8",
+      lambda: ons_one("N3Y8", "GDP per head")),
 
     C("cpi", "inflation", "CPI inflation", "%", "Annual rate", 3, "ONS", "D7G7", lambda: ons_one("D7G7", "CPI")),
     C("cpih", "inflation", "CPIH inflation", "%", "Annual rate", 3, "ONS", "L55O", lambda: ons_one("L55O", "CPIH")),
@@ -509,8 +701,8 @@ CHARTS = [
       lambda: ons_one("LF2S", "Inactivity rate"), notes="Labour Force Survey estimates carry higher uncertainty than usual."),
     C("vac", "labour", "Vacancies", "k", "Thousands, 3-month average", 3, "ONS", "AP2Y",
       lambda: ons_one("AP2Y", "Vacancies"), decimals=0),
-    C("payroll", "labour", "Payrolled employees", "m", "Millions, SA", 3, "HMRC / ONS", "RTI dataset",
-      pending="Data source being connected"),
+    C("payroll", "labour", "Payrolled employees", "m", "Millions, SA", 3, "HMRC / ONS", "PAYE RTI", b_payroll,
+      decimals=2, notes="The latest month is an early estimate and is often revised."),
     C("claimant", "labour", "Claimant count", "k", "Thousands, SA", 3, "ONS", "AGLX",
       lambda: ons_one("AGLX", "Claimant count"), decimals=0,
       notes="Includes Universal Credit claimants required to seek work."),
@@ -537,7 +729,7 @@ CHARTS = [
     C("psnd", "publicfinances", "Public sector net debt", "%", "% of GDP, excluding public sector banks", 3,
       "ONS", "HF6X", lambda: ons_one("HF6X", "Net debt")),
     C("debtint", "publicfinances", "Debt interest", "£bn", "£bn", 3, "ONS", "To find",
-      pending="Series code being confirmed"),
+      pending="A suitable monthly series has not been found yet"),
     C("obr", "publicfinances", "OBR borrowing forecast vs outturn", "£bn", "£bn, financial year", 5, "OBR",
       "Economic and fiscal outlook", pending="Updated by hand after each fiscal event"),
 
@@ -549,13 +741,13 @@ CHARTS = [
       lambda: ons_one("IKBJ", "Trade balance", lambda p: scale(p, 0.001)), kind="bar"),
 
     C("rents", "housing", "Private rents", "%", "Annual change, UK", 3, "ONS Price Index of Private Rents",
-      "Dataset download", pending="Data source being connected", notes="UK series starts in January 2016."),
+      "PIPR", b_rents, notes="UK series starts in January 2016."),
     C("hpi", "housing", "House prices", "%", "Annual change, UK", 3, "HM Land Registry UK HPI", "UK HPI",
       b_hpi_yoy),
     C("hpiprice", "housing", "Average house price", "£", "UK, not seasonally adjusted", 3,
       "HM Land Registry UK HPI", "UK HPI", b_hpi_price, decimals=0),
     C("rentsvprices", "housing", "Rents vs house price growth", "%", "Annual change, UK", 3, "ONS, HM Land Registry",
-      "Calculated", pending="Waiting for the rents series"),
+      "PIPR, UK HPI", b_rentsvprices),
     C("txres", "housing", "Residential property transactions", "k", "Thousands, UK, SA", 3, "HMRC",
       "UK monthly property transactions", b_tx("res", "Residential"),
       notes="Recorded at completion, usually two to four months after a sale is agreed."),
@@ -564,8 +756,8 @@ CHARTS = [
     C("approvals", "housing", "Mortgage approvals for house purchase", "k", "Thousands, SA", 3,
       "Bank of England", "LPMVTVX",
       lambda: ([one("Approvals", scale(boe("LPMVTVX")["points"], 0.001))], boe("LPMVTVX"))),
-    C("effrate", "housing", "Effective rate on new mortgages", "%", "Monthly", 3, "Bank of England", "To find",
-      pending="Series code being confirmed"),
+    C("effrate", "housing", "Effective rate on new mortgages", "%", "New secured lending to households, monthly", 3,
+      "Bank of England", "CFMBJ95", lambda: boe_one("CFMBJ95", "Effective rate"), decimals=2),
     C("fix2", "housing", "Quoted 2-year fixed mortgage rate", "%", "75% LTV, monthly", 3, "Bank of England",
       "IUMBV34", lambda: boe_one("IUMBV34", "2-year fixed"), decimals=2),
     C("fix5", "housing", "Quoted 5-year fixed mortgage rate", "%", "75% LTV, monthly", 3, "Bank of England",
@@ -573,19 +765,19 @@ CHARTS = [
     C("startsEng", "housing", "New-build starts and completions, England", "k",
       "Thousands, rolling four-quarter total", 5, "MHCLG", "Live table 213", b_starts,
       notes="Series break from 2025 Q4, when Building Safety Regulator data were added."),
-    C("startsUK", "housing", "New-build starts and completions, UK", "k", "Thousands, quarterly", 5, "ONS",
-      "UK house building dataset", pending="Data source being connected"),
+    C("startsUK", "housing", "New-build starts and completions, UK", "k", "Thousands, rolling four-quarter total", 5,
+      "ONS", "Indicators of house building", b_startsuk),
     C("netadd", "housing", "Net additional dwellings, England", "k", "Thousands, financial year", 10, "MHCLG",
       "Live table 120", b_netadd),
-    C("afford", "housing", "House price to earnings ratio", "x", "England and Wales, annual", 5, "ONS",
-      "Housing affordability dataset", pending="Data source being connected"),
+    C("afford", "housing", "House price to earnings ratio", "x", "Median, England and Wales, annual", 20, "ONS",
+      "Housing affordability", b_afford, decimals=2),
     C("homesengland", "housing", "Homes England starts and completions", "k", "Thousands, twice a year", 5,
       "Homes England", "Housing statistics", pending="Updated by hand after each release"),
 
-    C("intgdp", "international", "Real GDP growth", "%", "Year on year: UK, US, euro area, Germany, France, Japan, Canada",
-      5, "OECD", "OECD Data Explorer", pending="Data source being connected"),
+    C("intgdp", "international", "Real GDP growth", "%", "Year on year, quarterly", 5, "OECD",
+      "DF_QNA_EXPENDITURE_GROWTH_OECD", oecd_gdp),
     C("intcpi", "international", "CPI inflation", "%", "Annual rate", 3, "OECD", "DF_PRICES_ALL",
-      lambda: oecd("cpi")),
+      lambda: oecd("cpi"), notes="OECD calculation; the UK figure can differ by 0.1 point from the ONS headline."),
     C("intunemp", "international", "Unemployment rate", "%", "Seasonally adjusted", 3, "OECD", "DF_IALFS_UNE_M",
       lambda: oecd("unemp")),
     C("intpolicy", "international", "Policy rates", "%", "End of month", 3, "BIS", "WS_CBPOL", bis_policy,
@@ -656,55 +848,15 @@ def summarise(ch, series, freq):
 # ---------------------------------------------------------------- discovery for unconnected sources
 
 def discover():
-    """Second pass: look for the sources that are still pending."""
+    """Light check of sources still pending."""
     out = {}
-    for q in ["construction all work", "output in the construction industry all work",
-              "public sector net debt interest", "central government debt interest payable"]:
+    for q in ["debt interest", "interest payable public sector"]:
         try:
             r = get("https://api.beta.ons.gov.uk/v1/search", params={"q": q, "content_type": "timeseries", "limit": 15})
             out[f"ons_search:{q}"] = [{k: i.get(k) for k in ("cdid", "dataset_id", "title")}
                                       for i in r.json().get("items", [])]
         except Exception as e:  # noqa: BLE001
             out[f"ons_search:{q}"] = str(e)
-        time.sleep(1)
-    for name, uri in {
-        "pipr": "/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics",
-        "afford": "/peoplepopulationandcommunity/housing/datasets/ratioofhousepricetoresidencebasedearningslowerquartileandmedian",
-        "payroll": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/realtimeinformationstatisticsreferencetableseasonallyadjusted",
-        "construction": "/businessindustryandtrade/constructionindustry/datasets/outputintheconstructionindustry",
-        "ukhousebuilding": "/peoplepopulationandcommunity/housing/datasets/ukhousebuildingpermanentdwellingsstartedandcompleted",
-    }.items():
-        entry = {}
-        try:
-            j = get(f"https://www.ons.gov.uk{uri}/data").json()
-            eds = j.get("datasets") or []
-            entry["editions"] = [e.get("uri") for e in eds][:5]
-            target = eds[0]["uri"] if eds else uri + "/current"
-            jj = get(f"https://www.ons.gov.uk{target}/data").json()
-            entry["downloads"] = jj.get("downloads")
-            f = (jj.get("downloads") or [{}])[0].get("file")
-            if f:
-                furl = f"https://www.ons.gov.uk/file?uri={target}/{f}"
-                entry["file_url"] = furl
-                entry["peek"] = peek(furl)
-        except Exception:  # noqa: BLE001
-            entry["error"] = traceback.format_exc()[-500:]
-        out[f"ons_dataset:{name}"] = entry
-        time.sleep(1)
-    for code in ["CFMBJ95", "CFMHSDE", "IUDLNPY"]:
-        try:
-            s = boe_series(code)
-            out[f"boe:{code}"] = {"n": len(s["points"]), "last": s["points"][-3:]}
-        except Exception as e:  # noqa: BLE001
-            out[f"boe:{code}"] = str(e)
-    base = "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,/"
-    for key in ["Q.Y.GBR+USA.S1..B1GQ._Z...PC.GY.", "Q..GBR+USA.S1..B1GQ._Z._Z._Z.PC..T0102",
-                "Q.Y.GBR+USA.S1..B1GQ._Z._Z._Z.PC.GY.T0102", "all"]:
-        try:
-            r = get(base + key + "?startPeriod=2025-Q1&format=csvfilewithlabels&dimensionAtObservation=AllDimensions")
-            out[f"oecd_gdp:{key}"] = {"status": r.status_code, "lines": r.text.count("\n"), "head": r.text[:1200]}
-        except Exception as e:  # noqa: BLE001
-            out[f"oecd_gdp:{key}"] = str(e)
     return out
 
 
