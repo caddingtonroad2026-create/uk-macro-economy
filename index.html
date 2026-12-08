@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK economy tracker</title>
+<meta name="description" content="Weekly tracker of UK economic and housing statistics from official sources.">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#16181d;--muted:#5c6270;--line:#e3e4e8;--grid:#eceef1;
+--c0:#1f4e9c;--c1:#d9622b;--c2:#2f8f6b;--up:#1d7a4f;--down:#b3261e;--pending:#9aa0ab}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+a{color:var(--c0)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:28px max(4vw,16px) 0}
+h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:6px 0 16px;max-width:70ch}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:0;position:sticky;top:0}
+nav a{flex:none;padding:10px 12px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink);border-color:var(--line)}
+.navwrap{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:0 max(4vw,16px)}
+main{padding:8px max(4vw,16px) 48px;max-width:1500px;margin:0 auto}
+section{scroll-margin-top:56px}
+h2{font-size:22px;margin:36px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 16px 12px;display:flex;flex-direction:column}
+.card h3{margin:0;font-size:16px;line-height:1.3}
+.measure{color:var(--muted);font-size:13px;margin-top:2px}
+.headline{display:flex;align-items:baseline;gap:10px;margin:10px 0 2px;flex-wrap:wrap}
+.big{font-size:28px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.when{color:var(--muted);font-size:13px}
+.chg{font-size:13px;font-weight:600;white-space:nowrap}
+.chg.up{color:var(--up)}.chg.down{color:var(--down)}.chg.flat{color:var(--muted)}
+.fig{position:relative;height:210px;margin:8px 0 4px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:2px}
+.legend i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.legend i.bar{height:9px;width:9px}
+.summary{font-size:13.5px;margin:8px 0 0}
+.note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.src{font-size:12px;color:var(--muted);margin-top:8px}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.actions button{font:inherit;font-size:13px;padding:8px 12px;min-height:36px;border:1px solid var(--line);background:#fff;border-radius:7px;cursor:pointer;color:var(--ink)}
+.actions button:hover{border-color:#b9bdc6;background:#f4f5f7}
+.actions button:focus-visible{outline:2px solid var(--c0);outline-offset:2px}
+.card.pending{background:#fbfbfa}
+.card.pending .msg{color:var(--pending);font-size:13.5px;margin-top:14px;padding:22px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);text-align:center}
+.tip{position:absolute;pointer-events:none;background:#16181d;color:#fff;font-size:12px;padding:5px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:2}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16181d;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{color:var(--muted);font-size:13px;padding:24px max(4vw,16px) 40px;border-top:1px solid var(--line);background:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>UK economy tracker</h1>
+  <p class="sub" id="sub">Official UK economic and housing statistics, updated weekly. Charts show recent years; download any series for its full 20-year history.</p>
+</header>
+<div class="navwrap"><nav id="nav"></nav></div>
+<main id="main"><p class="sub">Loading data…</p></main>
+<footer>
+  Sources: Office for National Statistics, Bank of England, HM Land Registry, HMRC, MHCLG, OECD and BIS, used under the Open Government Licence or the publishers' terms. Figures are as published and may be revised. Each chart names its source and series code.
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const COLORS=["#1f4e9c","#d9622b","#2f8f6b"];
+const BARCOL=["#8fb0e3","#f0b08f","#93cdb5"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+let DATA=null;const CH={};
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fmt(v,unit,dec){
+  const a=Math.abs(v).toLocaleString("en-GB",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  const s=v<0?"-":"";
+  if(unit==="%")return s+a+"%";
+  if(unit==="£bn")return s+"£"+a+"bn";
+  if(unit==="£")return s+"£"+a;
+  if(unit==="k")return s+a+"k";
+  if(unit==="m")return s+a+"m";
+  if(unit==="x")return s+a;
+  return s+a;
+}
+function lab(d,freq){
+  const y=+d.slice(0,4),m=+d.slice(5,7);
+  if(freq==="Q")return "Q"+(Math.floor((m-1)/3)+1)+" "+y;
+  if(freq==="A")return String(y);
+  if(freq==="D")return (+d.slice(8,10))+" "+MON[m-1]+" "+y;
+  return MONL[m-1]+" "+y;
+}
+const toT=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)||1);
+function niceTicks(lo,hi,n){
+  if(lo===hi){lo-=1;hi+=1}
+  const span=hi-lo,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0)));
+  const step=[1,2,2.5,5,10].map(k=>k*mag).find(s=>span/s<=n)||10*mag;
+  const a=Math.floor(lo/step)*step,b=Math.ceil(hi/step)*step,t=[];
+  for(let v=a;v<=b+step/2;v+=step)t.push(+v.toFixed(10));
+  return t;
+}
+function windowed(c){
+  const last=c.series.reduce((m,s)=>s.points.length&&s.points[s.points.length-1][0]>m?s.points[s.points.length-1][0]:m,"");
+  const y=+last.slice(0,4)-c.window;const from=y+last.slice(4);
+  return c.series.map(s=>({...s,points:s.points.filter(p=>p[0]>from)}));
+}
+
+// Draw a chart as an SVG string at a given size
+function svg(c,W,H,opt={}){
+  const S=windowed(c);const all=S.flatMap(s=>s.points);
+  if(!all.length)return "";
+  const fs=opt.fs||11,padL=opt.padL||(W<420?34:44),padR=8,padT=opt.padT||8,padB=opt.padB||22;
+  const t0=Math.min(...all.map(p=>toT(p[0]))),t1=Math.max(...all.map(p=>toT(p[0])));
+  let lo=Math.min(...all.map(p=>p[1])),hi=Math.max(...all.map(p=>p[1]));
+  const hasBar=S.some(s=>s.style==="bar");
+  if(hasBar){lo=Math.min(lo,0);hi=Math.max(hi,0)}
+  const ticks=niceTicks(lo,hi,W<420?4:5);lo=ticks[0];hi=ticks[ticks.length-1];
+  const iw=W-padL-padR,ih=H-padT-padB;
+  const nb=hasBar?Math.max(...S.filter(s=>s.style==="bar").map(s=>s.points.length)):0;
+  const bw=nb?Math.max(1.5,iw/nb*0.7):0;
+  const x=t=>padL+(t1===t0?iw/2:(t-t0)/(t1-t0)*(iw-bw)+bw/2);
+  const y=v=>padT+(hi-v)/(hi-lo)*ih;
+  let o="";
+  for(const v of ticks){
+    o+=`<line x1="${padL}" x2="${W-padR}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0&&lo<0?"#9aa0ab":"#eceef1"}" stroke-width="1"/>`;
+    o+=`<text x="${padL-6}" y="${y(v)+fs*0.35}" text-anchor="end" font-size="${fs}" fill="#5c6270">${esc(Math.abs(v)>=1000?(v/1000).toLocaleString("en-GB")+"k":+v.toFixed(2))}</text>`;
+  }
+  // x labels: years, or months if short
+  const y0=new Date(t0).getUTCFullYear(),y1=new Date(t1).getUTCFullYear();
+  const yrs=[];for(let yy=y0;yy<=y1;yy++)yrs.push(yy);
+  const stepY=Math.ceil(yrs.length/(W<420?4:7));
+  yrs.forEach((yy,i)=>{
+    const t=Date.UTC(yy,0,1);if(t<t0||i%stepY)return;
+    o+=`<line x1="${x(t)}" x2="${x(t)}" y1="${padT+ih}" y2="${padT+ih+4}" stroke="#9aa0ab"/>`;
+    o+=`<text x="${x(t)}" y="${padT+ih+4+fs+2}" text-anchor="middle" font-size="${fs}" fill="#5c6270">${yy}</text>`;
+  });
+  S.forEach((s,i)=>{
+    if(s.style==="bar"){
+      for(const p of s.points){const yy=y(p[1]),z=y(0);
+        o+=`<rect x="${x(toT(p[0]))-bw/2}" y="${Math.min(yy,z)}" width="${bw}" height="${Math.max(0.5,Math.abs(z-yy))}" fill="${BARCOL[i]}"/>`;}
+    }
+  });
+  S.forEach((s,i)=>{
+    if(s.style!=="bar"&&s.points.length){
+      const d=s.points.map((p,k)=>(k?"L":"M")+x(toT(p[0])).toFixed(1)+","+y(p[1]).toFixed(1)).join("");
+      o+=`<path d="${d}" fill="none" stroke="${COLORS[i]}" stroke-width="${opt.lw||2}" stroke-linejoin="round"/>`;
+    }
+  });
+  return {body:o,x,y,S,padL,padT,iw,ih};
+}
+
+function card(c){
+  if(c.status!=="ok"){
+    return `<article class="card pending" id="c-${esc(c.id)}"><h3>${esc(c.title)}</h3><div class="measure">${esc(c.measure)}</div>
+    <div class="msg">${esc(c.message||"Data source being connected")}</div>
+    <div class="src">Source: ${esc(c.source)}${c.code&&c.code!=="To find"?" ("+esc(c.code)+")":""}</div></article>`;
+  }
+  const L=c.latest,dec=c.decimals;let chg="";
+  if(L){const d=+(L.value-L.prev).toFixed(dec);
+    const cls=d>0?"up":d<0?"down":"flat";const arrow=d>0?"▲":d<0?"▼":"■";
+    const unitD=c.unit==="%"?" pts":"";
+    chg=d===0?`<span class="chg flat">Unchanged vs ${esc(L.prev_label)}</span>`:`<span class="chg ${cls}">${arrow} ${esc(fmt(Math.abs(d),c.unit==="%"?"":c.unit,dec))}${unitD} vs ${esc(L.prev_label)}</span>`;}
+  const multi=c.series.length>1;
+  const legend=multi?`<div class="legend">${c.series.map((s,i)=>`<span><i class="${s.style==="bar"?"bar":""}" style="background:${s.style==="bar"?BARCOL[i]:COLORS[i]}"></i>${esc(s.name)}</span>`).join("")}</div>`:"";
+  const rel=c.released?` · Released ${esc(lab(c.released,"D"))}`:"";
+  const srcLink=c.source_url?`<a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.source)}</a>`:esc(c.source);
+  return `<article class="card" id="c-${esc(c.id)}"><h3>${esc(c.title)}</h3><div class="measure">${esc(c.measure)}</div>
+  <div class="headline"><span class="big">${L?esc(fmt(L.value,c.unit,dec)):""}</span><span class="when">${L?esc(L.label)+(multi?" · "+esc(L.series.toLowerCase()):""):""}</span>${chg}</div>
+  <div class="fig" data-id="${esc(c.id)}"><div class="tip"></div></div>${legend}
+  <p class="summary">${esc(c.summary||"")}</p>${c.notes?`<p class="note">${esc(c.notes)}</p>`:""}
+  <div class="src">Source: ${srcLink} (${esc(c.code)})${rel}</div>
+  <div class="actions"><button type="button" data-copy="${esc(c.id)}">Copy chart</button><button type="button" data-dl="${esc(c.id)}">Download full history</button></div></article>`;
+}
+
+function drawFig(fig){
+  const c=CH[fig.dataset.id];const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+  const r=svg(c,W,H);if(!r||!r.body)return;
+  let s=fig.querySelector("svg");if(!s){s=document.createElementNS("http://www.w3.org/2000/svg","svg");fig.prepend(s)}
+  s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  s.innerHTML=r.body+`<line class="cur" y1="${r.padT}" y2="${r.padT+r.ih}" stroke="#16181d" stroke-width="1" visibility="hidden"/>`;
+  fig._r=r;
+}
+function hover(fig,ev){
+  const r=fig._r,c=CH[fig.dataset.id];if(!r)return;
+  const box=fig.getBoundingClientRect(),mx=ev.clientX-box.left;
+  const base=r.S.reduce((a,s)=>s.points.length>a.points.length?s:a,r.S[0]);
+  let best=null,bd=1e9;for(const p of base.points){const d=Math.abs(r.x(toT(p[0]))-mx);if(d<bd){bd=d;best=p}}
+  if(!best)return;
+  const xx=r.x(toT(best[0]));const cur=fig.querySelector(".cur");cur.setAttribute("x1",xx);cur.setAttribute("x2",xx);cur.setAttribute("visibility","visible");
+  const vals=r.S.map(s=>{const q=s.points.find(p=>p[0]===best[0]);return q?(r.S.length>1?s.name+": ":"")+fmt(q[1],c.unit,c.decimals):null}).filter(Boolean);
+  const tip=fig.querySelector(".tip");tip.textContent=lab(best[0],c.freq)+"  "+vals.join("  ");
+  tip.style.display="block";tip.style.left=Math.min(Math.max(xx,60),box.width-60)+"px";tip.style.top=r.padT+"px";
+}
+function unhover(fig){const t=fig.querySelector(".tip");if(t)t.style.display="none";const cur=fig.querySelector(".cur");if(cur)cur.setAttribute("visibility","hidden")}
+
+function exportSvg(c){
+  const W=1200,H=680,top=118,bot=70;
+  const r=svg(c,W-80,H-top-bot,{fs:16,padL:64,padB:34,lw:3});
+  const L=c.latest;const multi=c.series.length>1;
+  let leg="";if(multi){let lx=40;c.series.forEach((s,i)=>{leg+=`<rect x="${lx}" y="${H-bot+12}" width="14" height="${s.style==="bar"?14:4}" fill="${s.style==="bar"?BARCOL[i]:COLORS[i]}" transform="translate(0,${s.style==="bar"?-5:0})"/><text x="${lx+20}" y="${H-bot+18}" font-size="15" fill="#5c6270">${esc(s.name)}</text>`;lx+=40+s.name.length*8.5})}
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="${W}" height="${H}" fill="#fff"/>
+  <text x="40" y="50" font-size="28" font-weight="700" fill="#16181d">${esc(c.title)}</text>
+  <text x="40" y="80" font-size="17" fill="#5c6270">${esc(c.measure)}${L?" · latest "+esc(fmt(L.value,c.unit,c.decimals))+" ("+esc(L.label)+")":""}</text>
+  <g transform="translate(40,${top})">${r.body}</g>${leg}
+  <text x="40" y="${H-22}" font-size="14" fill="#5c6270">Source: ${esc(c.source)} (${esc(c.code)}). Data to ${L?esc(L.label):""}.</text></svg>`;
+}
+async function toPng(c){
+  const s=exportSvg(c);const img=new Image();
+  const url=URL.createObjectURL(new Blob([s],{type:"image/svg+xml"}));
+  await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});
+  const cv=document.createElement("canvas");cv.width=2400;cv.height=1360;const g=cv.getContext("2d");
+  g.scale(2,2);g.drawImage(img,0,0);URL.revokeObjectURL(url);
+  return await new Promise(ok=>cv.toBlob(ok,"image/png"));
+}
+function save(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
+async function copyChart(id){
+  const c=CH[id];
+  try{
+    const blob=await toPng(c);
+    if(navigator.clipboard&&window.ClipboardItem){
+      try{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);toast("Chart copied. Paste it into PowerPoint, Outlook or Teams.");return}catch(e){}
+    }
+    save(blob,`${c.id}.png`);toast("Your browser blocked copying, so the chart was saved as a PNG instead.");
+  }catch(e){toast("Sorry, the chart could not be copied.")}
+}
+function downloadCsv(id){
+  const c=CH[id];const dates=[...new Set(c.series.flatMap(s=>s.points.map(p=>p[0])))].sort();
+  const maps=c.series.map(s=>new Map(s.points));
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const lines=[["Title",c.title],["Measure",c.measure],["Units",c.unit||"index"],["Source",c.source],["Series code",c.code],
+    ["Source link",c.source_url||""],["Latest release",c.released||""],["Downloaded from tracker",DATA.updated],[],
+    ["Date",...c.series.map(s=>s.name)]].map(r=>r.map(q).join(","));
+  for(const d of dates)lines.push([d,...maps.map(m=>m.has(d)?m.get(d):"")].join(","));
+  save(new Blob(["﻿"+lines.join("\r\n")],{type:"text/csv"}),`${c.id}-full-history.csv`);
+}
+
+async function init(){
+  let res;
+  try{res=await fetch("data/dashboard.json",{cache:"no-cache"});DATA=await res.json()}
+  catch(e){document.getElementById("main").innerHTML='<p class="sub">The data could not be loaded. Please refresh the page.</p>';return}
+  const up=new Date(DATA.updated);
+  document.getElementById("sub").textContent=`Official UK economic and housing statistics, refreshed weekly. Last updated ${up.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}. Charts show recent years; download any series for its full 20-year history.`;
+  document.getElementById("nav").innerHTML=DATA.sections.map(s=>`<a href="#${esc(s.id)}">${esc(s.title)}</a>`).join("");
+  document.getElementById("main").innerHTML=DATA.sections.map(s=>{
+    s.charts.forEach(c=>CH[c.id]=c);
+    return `<section id="${esc(s.id)}"><h2>${esc(s.title)}</h2><div class="grid">${s.charts.map(card).join("")}</div></section>`}).join("");
+  const ro=new ResizeObserver(es=>es.forEach(e=>drawFig(e.target)));
+  document.querySelectorAll(".fig").forEach(f=>{ro.observe(f);f.addEventListener("mousemove",e=>hover(f,e));f.addEventListener("mouseleave",()=>unhover(f))});
+  document.getElementById("main").addEventListener("click",e=>{
+    const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.copy)copyChart(b.dataset.copy);
+    if(b.dataset.dl)downloadCsv(b.dataset.dl);
+  });
+}
+init();
+}
+</script>
+</body>
+</html>
