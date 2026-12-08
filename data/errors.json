@@ -1,1 +1,3 @@
-{}
+{
+ "netadd": "Traceback (most recent call last):\n  File \"/home/runner/work/uk-macro-economy/uk-macro-economy/scripts/fetch.py\", line 751, in main\n    series, meta = ch[\"build\"]()\n                   ^^^^^^^^^^^^^\n  File \"/home/runner/work/uk-macro-economy/uk-macro-economy/scripts/fetch.py\", line 462, in b_netadd\n    s = mhclg_120()\n        ^^^^^^^^^^^\n  File \"/home/runner/work/uk-macro-economy/uk-macro-economy/scripts/fetch.py\", line 261, in mhclg_120\n    row = next(r for r in rows[h + 1:] if str(r[0]).strip().lower().startswith(\"net additional dwellings\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nStopIteration\n"
+}
