@@ -64,8 +64,8 @@ footer{color:var(--muted);font-size:13px;padding:24px max(4vw,16px) 40px;border-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 {
-const COLORS=["#1f4e9c","#d9622b","#2f8f6b"];
-const BARCOL=["#8fb0e3","#f0b08f","#93cdb5"];
+const COLORS=["#1f4e9c","#d9622b","#2f8f6b","#8a5cb8","#c0392b","#6b7280","#b8860b"];
+const BARCOL=["#8fb0e3","#f0b08f","#93cdb5","#c9b3e0","#e8a59d","#c4c8cf","#e3cc8f"];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
 let DATA=null;const CH={};
@@ -86,6 +86,7 @@ function lab(d,freq){
   const y=+d.slice(0,4),m=+d.slice(5,7);
   if(freq==="Q")return "Q"+(Math.floor((m-1)/3)+1)+" "+y;
   if(freq==="A")return String(y);
+  if(freq==="FY")return y+"-"+String((y+1)%100).padStart(2,"0");
   if(freq==="D")return (+d.slice(8,10))+" "+MON[m-1]+" "+y;
   return MONL[m-1]+" "+y;
 }
@@ -164,7 +165,7 @@ function card(c){
   const rel=c.released?` · Released ${esc(lab(c.released,"D"))}`:"";
   const srcLink=c.source_url?`<a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.source)}</a>`:esc(c.source);
   return `<article class="card" id="c-${esc(c.id)}"><h3>${esc(c.title)}</h3><div class="measure">${esc(c.measure)}</div>
-  <div class="headline"><span class="big">${L?esc(fmt(L.value,c.unit,dec)):""}</span><span class="when">${L?esc(L.label)+(multi?" · "+esc(L.series.toLowerCase()):""):""}</span>${chg}</div>
+  <div class="headline"><span class="big">${L?esc(fmt(L.value,c.unit,dec)):""}</span><span class="when">${L?esc(L.label)+(multi?" · "+esc(L.series_label||L.series.toLowerCase()):""):""}</span>${chg}</div>
   <div class="fig" data-id="${esc(c.id)}"><div class="tip"></div></div>${legend}
   <p class="summary">${esc(c.summary||"")}</p>${c.notes?`<p class="note">${esc(c.notes)}</p>`:""}
   <div class="src">Source: ${srcLink} (${esc(c.code)})${rel}</div>
