@@ -32,6 +32,10 @@ def get(url, **kw):
     for _ in range(3):
         try:
             r = requests.get(url, headers=UA, timeout=90, **kw)
+            if r.status_code == 429:
+                err = RuntimeError("HTTP 429")
+                time.sleep(15)
+                continue
             if r.status_code < 500:
                 return r
             err = RuntimeError(f"HTTP {r.status_code}")
@@ -66,6 +70,8 @@ ONS_URI = {
     "J5EK": "/businessindustryandtrade/retailindustry/timeseries/j5ek/drsi",
     "NRJS": "/economy/grossdomesticproductgdp/timeseries/nrjs/ukea",
     "IKBJ": "/economy/nationalaccounts/balanceofpayments/timeseries/ikbj/mret",
+    "N3Y6": "/economy/grossdomesticproductgdp/timeseries/n3y6/qna",
+    "AGLX": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/aglx/unem",
 }
 
 
@@ -173,6 +179,145 @@ def landreg_uk_hpi():
     if not price:
         raise RuntimeError("United Kingdom rows not found")
     return {"price": price, "yoy": yoy, "url": url}
+
+
+def govuk_attachment(path, must):
+    j = get(f"https://www.gov.uk/api/content{path}").json()
+    for a in j.get("details", {}).get("attachments", []):
+        if must.lower() in (a.get("title") or "").lower() and a.get("url", "").startswith("http"):
+            return a["url"]
+    raise RuntimeError(f"No attachment matching {must!r} on {path}")
+
+
+def read_sheet(url, sheet):
+    import pandas as pd
+    r = get(url)
+    r.raise_for_status()
+    engine = "odf" if url.lower().endswith(".ods") else None
+    return pd.read_excel(io.BytesIO(r.content), sheet_name=sheet, header=None, engine=engine)
+
+
+def num(x):
+    try:
+        v = float(str(x).replace(",", "").strip())
+        return v if v == v else None
+    except ValueError:
+        return None
+
+
+def hmrc_transactions():
+    url = govuk_attachment(
+        "/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above",
+        "transactions tables")
+    out = {"url": url}
+    for key, sheet in (("res", "Residential_monthly"), ("nonres", "Non-residential_monthly")):
+        df = read_sheet(url, sheet)
+        rows = df.fillna("").values.tolist()
+        h = next(i for i, r in enumerate(rows) if str(r[0]).strip().lower().startswith("month"))
+        cols = [str(c).strip().lower() for c in rows[h]]
+        ci = next(i for i, c in enumerate(cols) if "seasonally adjusted" in c and c.startswith("uk"))
+        pts = []
+        for r in rows[h + 1:]:
+            lab = str(r[0]).strip()
+            v = num(r[ci])
+            if not lab or v is None:
+                continue
+            try:
+                d = datetime.strptime(lab.split("[")[0].strip(), "%B %Y").date().isoformat()
+            except ValueError:
+                continue
+            pts.append([d, round(v / 1000, 2)])
+        out[key] = pts
+    return out
+
+
+def mhclg_213():
+    url = govuk_attachment("/government/statistical-data-sets/live-tables-on-house-building", "Table 213")
+    df = read_sheet(url, "LT_213_quarterly")
+    rows = df.fillna("").values.tolist()
+    h = next(i for i, r in enumerate(rows) if str(r[0]).strip().lower() == "period")
+    cols = [str(c).strip().lower() for c in rows[h]]
+    si, ci = cols.index("all starts"), cols.index("all completions")
+    st, co = [], []
+    for r in rows[h + 1:]:
+        lab = str(r[0]).split("[")[0].strip()
+        parts = lab.split()
+        if len(parts) != 2 or not parts[1].startswith("Q"):
+            continue
+        d = f"{int(parts[0])}-{(int(parts[1][1]) - 1) * 3 + 1:02d}-01"
+        if num(r[si]) is not None:
+            st.append([d, num(r[si])])
+        if num(r[ci]) is not None:
+            co.append([d, num(r[ci])])
+    return {"starts": st, "completions": co, "url": url}
+
+
+def mhclg_120():
+    url = govuk_attachment("/government/statistical-data-sets/live-tables-on-net-supply-of-housing", "Table 120")
+    df = read_sheet(url, "LT120_rounded")
+    rows = df.fillna("").values.tolist()
+    h = next(i for i, r in enumerate(rows) if str(r[0]).strip().lower().startswith("components of net"))
+    hdr = rows[h]
+    row = next(r for r in rows[h + 1:] if str(r[0]).strip().lower().startswith("net additional dwellings"))
+    pts = []
+    for c, v in zip(hdr[1:], row[1:]):
+        y = str(c).split("[")[0].strip()
+        if len(y) >= 7 and y[4] == "-" and num(v) is not None:
+            pts.append([f"{int(y[:4])}-04-01", round(num(v) / 1000, 1)])
+    return {"points": pts, "url": url}
+
+
+COUNTRIES = {"GBR": "UK", "USA": "US", "EA20": "Euro area", "DEU": "Germany", "FRA": "France",
+             "JPN": "Japan", "CAN": "Canada"}
+OECD_Q = {
+    "cpi": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,/{c}.M.N.CPI.PA._T.N.GY",
+    "unemp": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,/{c}.UNE_LF_M...Y._T.Y_GE15..M",
+    "lt": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,/{c}.M.IRLT.PA.....",
+}
+
+
+def oecd(kind):
+    url = OECD_Q[kind].format(c="+".join(COUNTRIES)) + "?startPeriod=2006-01&format=csvfilewithlabels"
+    r = get(url)
+    r.raise_for_status()
+    series = {}
+    for row in csv.DictReader(io.StringIO(r.text)):
+        v = num(row.get("OBS_VALUE"))
+        tp = row.get("TIME_PERIOD", "")
+        if v is None or len(tp) != 7:
+            continue
+        series.setdefault(row["REF_AREA"], []).append([tp + "-01", v])
+    out = []
+    for code, name in COUNTRIES.items():
+        if code in series:
+            out.append({"name": name, "points": sorted(series[code]), "style": "line"})
+    if not out:
+        raise RuntimeError("OECD returned no rows")
+    return out, {"url": url.split("?")[0], "freq": "M"}
+
+
+BIS_AREAS = {"GB": "UK", "US": "US", "XM": "Euro area", "JP": "Japan", "CA": "Canada"}
+
+
+def bis_policy():
+    url = "https://stats.bis.org/api/v1/data/WS_CBPOL/M." + "+".join(BIS_AREAS) + "?startPeriod=2006-01&format=csv"
+    r = get(url)
+    r.raise_for_status()
+    series = {}
+    for row in csv.DictReader(io.StringIO(r.text)):
+        v = num(row.get("OBS_VALUE"))
+        tp = row.get("TIME_PERIOD", "")
+        if v is None or len(tp) != 7:
+            continue
+        series.setdefault(row["REF_AREA"], []).append([tp + "-01", v])
+    out = [{"name": n, "points": sorted(series[c]), "style": "line"} for c, n in BIS_AREAS.items() if c in series]
+    if not out:
+        raise RuntimeError("BIS returned no rows")
+    return out, {"url": "https://data.bis.org/topics/CBPOL", "freq": "M"}
+
+
+def rolling_sum(pts, n=4):
+    return [[pts[i][0], round(sum(p[1] for p in pts[i - n + 1:i + 1]) / 1000, 1)] for i in range(n - 1, len(pts))]
 
 
 # ---------------------------------------------------------------- transforms
@@ -290,8 +435,32 @@ def b_g(cdid, unit_name):
 
 def b_psnb():
     s = ons("J5II")
-    bn = scale(s["points"], 0.001)
+    bn = scale(s["points"], -0.001)  # ONS stores borrowing as a negative number; show borrowing as positive
     return [one("Month", bn, "bar"), one("Financial year to date", fytd(bn))], s
+
+
+def b_cached(key, fn):
+    if key not in CACHE:
+        CACHE[key] = fn()
+    return CACHE[key]
+
+
+def b_tx(key, name):
+    def f():
+        s = b_cached("HMRC", hmrc_transactions)
+        return [one(name, s[key])], {"url": s["url"]}
+    return f
+
+
+def b_starts():
+    s = b_cached("LT213", mhclg_213)
+    return [one("Starts", rolling_sum(s["starts"])), one("Completions", rolling_sum(s["completions"]))], \
+        {"url": s["url"], "freq": "Q"}
+
+
+def b_netadd():
+    s = mhclg_120()
+    return [one("Net additional dwellings", s["points"], "bar")], {"url": s["url"], "freq": "FY"}
 
 
 def b_hpi_yoy():
@@ -315,8 +484,8 @@ CHARTS = [
       b_g("K222", "Production"), kind="barline"),
     C("construction", "growth", "Construction output", "%", "Growth, volume, SA", 3, "ONS", "To find",
       pending="Series code being confirmed"),
-    C("gdphead", "growth", "Real GDP per head", "%", "Year on year", 5, "ONS", "To find",
-      pending="Series code being confirmed"),
+    C("gdphead", "growth", "Real GDP per head", "%", "Year on year, chained volume, SA", 5, "ONS", "N3Y6",
+      lambda: ons_one("N3Y6", "GDP per head")),
 
     C("cpi", "inflation", "CPI inflation", "%", "Annual rate", 3, "ONS", "D7G7", lambda: ons_one("D7G7", "CPI")),
     C("cpih", "inflation", "CPIH inflation", "%", "Annual rate", 3, "ONS", "L55O", lambda: ons_one("L55O", "CPIH")),
@@ -342,8 +511,9 @@ CHARTS = [
       lambda: ons_one("AP2Y", "Vacancies"), decimals=0),
     C("payroll", "labour", "Payrolled employees", "m", "Millions, SA", 3, "HMRC / ONS", "RTI dataset",
       pending="Data source being connected"),
-    C("claimant", "labour", "Claimant count", "k", "Thousands, SA", 3, "ONS", "To find",
-      pending="Current series being confirmed (the old code stopped in 2017)"),
+    C("claimant", "labour", "Claimant count", "k", "Thousands, SA", 3, "ONS", "AGLX",
+      lambda: ons_one("AGLX", "Claimant count"), decimals=0,
+      notes="Includes Universal Credit claimants required to seek work."),
 
     C("bankrate", "rates", "Bank Rate", "%", "Daily", 3, "Bank of England", "IUDBEDR",
       lambda: boe_one("IUDBEDR", "Bank Rate"), decimals=2),
@@ -386,11 +556,11 @@ CHARTS = [
       "HM Land Registry UK HPI", "UK HPI", b_hpi_price, decimals=0),
     C("rentsvprices", "housing", "Rents vs house price growth", "%", "Annual change, UK", 3, "ONS, HM Land Registry",
       "Calculated", pending="Waiting for the rents series"),
-    C("txres", "housing", "Residential property transactions", "k", "Thousands, SA", 3, "HMRC",
-      "UK monthly property transactions", pending="Data source being connected",
+    C("txres", "housing", "Residential property transactions", "k", "Thousands, UK, SA", 3, "HMRC",
+      "UK monthly property transactions", b_tx("res", "Residential"),
       notes="Recorded at completion, usually two to four months after a sale is agreed."),
-    C("txnonres", "housing", "Non-residential property transactions", "k", "Thousands, SA", 3, "HMRC",
-      "UK monthly property transactions", pending="Data source being connected"),
+    C("txnonres", "housing", "Non-residential property transactions", "k", "Thousands, UK, SA", 3, "HMRC",
+      "UK monthly property transactions", b_tx("nonres", "Non-residential"), decimals=2),
     C("approvals", "housing", "Mortgage approvals for house purchase", "k", "Thousands, SA", 3,
       "Bank of England", "LPMVTVX",
       lambda: ([one("Approvals", scale(boe("LPMVTVX")["points"], 0.001))], boe("LPMVTVX"))),
@@ -400,13 +570,13 @@ CHARTS = [
       "IUMBV34", lambda: boe_one("IUMBV34", "2-year fixed"), decimals=2),
     C("fix5", "housing", "Quoted 5-year fixed mortgage rate", "%", "75% LTV, monthly", 3, "Bank of England",
       "IUMBV42", lambda: boe_one("IUMBV42", "5-year fixed"), decimals=2),
-    C("startsEng", "housing", "New-build starts and completions, England", "k", "Thousands, SA, quarterly", 5,
-      "MHCLG", "Live table 213", pending="Data source being connected",
+    C("startsEng", "housing", "New-build starts and completions, England", "k",
+      "Thousands, rolling four-quarter total", 5, "MHCLG", "Live table 213", b_starts,
       notes="Series break from 2025 Q4, when Building Safety Regulator data were added."),
     C("startsUK", "housing", "New-build starts and completions, UK", "k", "Thousands, quarterly", 5, "ONS",
       "UK house building dataset", pending="Data source being connected"),
-    C("netadd", "housing", "Net additional dwellings, England", "k", "Thousands, financial year", 5, "MHCLG",
-      "Live table 120", pending="Data source being connected"),
+    C("netadd", "housing", "Net additional dwellings, England", "k", "Thousands, financial year", 10, "MHCLG",
+      "Live table 120", b_netadd),
     C("afford", "housing", "House price to earnings ratio", "x", "England and Wales, annual", 5, "ONS",
       "Housing affordability dataset", pending="Data source being connected"),
     C("homesengland", "housing", "Homes England starts and completions", "k", "Thousands, twice a year", 5,
@@ -414,14 +584,14 @@ CHARTS = [
 
     C("intgdp", "international", "Real GDP growth", "%", "Year on year: UK, US, euro area, Germany, France, Japan, Canada",
       5, "OECD", "OECD Data Explorer", pending="Data source being connected"),
-    C("intcpi", "international", "CPI inflation", "%", "Annual rate, same countries", 3, "OECD",
-      "OECD Data Explorer", pending="Data source being connected"),
-    C("intunemp", "international", "Unemployment rate", "%", "Same countries", 3, "OECD", "OECD Data Explorer",
-      pending="Data source being connected"),
-    C("intpolicy", "international", "Policy rates", "%", "Same countries", 3, "BIS", "Central bank policy rates",
-      pending="Data source being connected"),
-    C("int10y", "international", "10-year government bond yields", "%", "Same countries", 3, "OECD",
-      "OECD Data Explorer", pending="Data source being connected"),
+    C("intcpi", "international", "CPI inflation", "%", "Annual rate", 3, "OECD", "DF_PRICES_ALL",
+      lambda: oecd("cpi")),
+    C("intunemp", "international", "Unemployment rate", "%", "Seasonally adjusted", 3, "OECD", "DF_IALFS_UNE_M",
+      lambda: oecd("unemp")),
+    C("intpolicy", "international", "Policy rates", "%", "End of month", 3, "BIS", "WS_CBPOL", bis_policy,
+      decimals=2),
+    C("int10y", "international", "10-year government bond yields", "%", "Monthly average", 3, "OECD",
+      "DF_FINMARK", lambda: oecd("lt"), decimals=2),
 ]
 
 
@@ -433,6 +603,8 @@ def label(d, freq):
         return f"Q{(m - 1) // 3 + 1} {y}"
     if freq == "A":
         return str(y)
+    if freq == "FY":
+        return f"{y}-{(y + 1) % 100:02d}"
     if freq == "D":
         return datetime.strptime(d, "%Y-%m-%d").strftime("%-d %b %Y")
     return datetime(y, m, 1).strftime("%B %Y")
@@ -467,10 +639,11 @@ def summarise(ch, series, freq):
         if older:
             pd_, pv = older[-1]
     dec = ch["decimals"]
+    sname = main["name"] if ch["section"] == "international" else main["name"].lower()
     latest = {"date": d, "label": label(d, freq), "value": v, "prev_date": pd_, "prev_label": label(pd_, freq),
-              "prev": pv, "series": main["name"]}
+              "prev": pv, "series": main["name"], "series_label": sname}
     diff = round(v - pv, dec)
-    what = ch["title"] if len(series) == 1 else f"{ch['title']} ({main['name'].lower()})"
+    what = ch["title"] if len(series) == 1 else f"{ch['title']} ({sname})"
     on = "on" if freq == "D" else "in"
     if diff == 0:
         move = f"unchanged from {label(pd_, freq)}"
@@ -483,81 +656,55 @@ def summarise(ch, series, freq):
 # ---------------------------------------------------------------- discovery for unconnected sources
 
 def discover():
+    """Second pass: look for the sources that are still pending."""
     out = {}
-
-    def note(k, v):
-        out[k] = v
-
-    # ONS time series searches
-    for q in ["claimant count", "construction output", "GDP per head", "payrolled employees",
-              "public sector debt interest", "interest payable central government"]:
+    for q in ["construction all work", "output in the construction industry all work",
+              "public sector net debt interest", "central government debt interest payable"]:
         try:
-            r = get("https://api.beta.ons.gov.uk/v1/search",
-                    params={"q": q, "content_type": "timeseries", "limit": 15})
-            note(f"ons_search:{q}", [
-                {k: i.get(k) for k in ("cdid", "dataset_id", "title", "uri")} for i in r.json().get("items", [])
-            ])
+            r = get("https://api.beta.ons.gov.uk/v1/search", params={"q": q, "content_type": "timeseries", "limit": 15})
+            out[f"ons_search:{q}"] = [{k: i.get(k) for k in ("cdid", "dataset_id", "title")}
+                                      for i in r.json().get("items", [])]
         except Exception as e:  # noqa: BLE001
-            note(f"ons_search:{q}", str(e))
-
-    # ONS datasets: find downloads and peek inside
-    for q in ["price index of private rents", "house building UK permanent dwellings",
-              "house price to residence-based earnings ratio", "claimant count", "earnings and employment from PAYE"]:
+            out[f"ons_search:{q}"] = str(e)
+        time.sleep(1)
+    for name, uri in {
+        "pipr": "/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics",
+        "afford": "/peoplepopulationandcommunity/housing/datasets/ratioofhousepricetoresidencebasedearningslowerquartileandmedian",
+        "payroll": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/realtimeinformationstatisticsreferencetableseasonallyadjusted",
+        "construction": "/businessindustryandtrade/constructionindustry/datasets/outputintheconstructionindustry",
+        "ukhousebuilding": "/peoplepopulationandcommunity/housing/datasets/ukhousebuildingpermanentdwellingsstartedandcompleted",
+    }.items():
+        entry = {}
         try:
-            r = get("https://api.beta.ons.gov.uk/v1/search",
-                    params={"q": q, "content_type": "dataset", "limit": 5})
-            items = [{k: i.get(k) for k in ("title", "uri")} for i in r.json().get("items", [])]
-            entry = {"items": items}
-            if items and items[0].get("uri"):
-                uri = items[0]["uri"]
-                pj = get(f"https://www.ons.gov.uk{uri}/current/data")
-                if not pj.ok:
-                    pj = get(f"https://www.ons.gov.uk{uri}/data")
-                entry["page_status"] = pj.status_code
-                if pj.ok:
-                    j = pj.json()
-                    entry["downloads"] = j.get("downloads")
-                    entry["page_uri"] = j.get("uri")
-                    dl = (j.get("downloads") or [{}])[0].get("file")
-                    if dl:
-                        furl = f"https://www.ons.gov.uk/file?uri={j.get('uri')}/{dl}"
-                        entry["file_url"] = furl
-                        entry["peek"] = peek(furl)
-            note(f"ons_dataset:{q}", entry)
-        except Exception as e:  # noqa: BLE001
-            note(f"ons_dataset:{q}", traceback.format_exc()[-600:])
-
-    # gov.uk content API for HMRC and MHCLG
-    for path in [
-        "/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above",
-        "/government/statistical-data-sets/live-tables-on-house-building",
-        "/government/statistical-data-sets/live-tables-on-net-supply-of-housing",
-    ]:
-        try:
-            j = get(f"https://www.gov.uk/api/content{path}").json()
-            atts = [{"title": a.get("title"), "url": a.get("url")} for a in j.get("details", {}).get("attachments", [])]
-            entry = {"attachments": atts[:40]}
-            pick = [a for a in atts if a["url"] and any(x in (a["title"] or "") for x in
-                                                      ["213", "120", "transactions", "Transactions", "tables"])]
-            entry["peeks"] = {a["title"]: peek(a["url"]) for a in pick[:3]}
-            note(f"govuk:{path}", entry)
+            j = get(f"https://www.ons.gov.uk{uri}/data").json()
+            eds = j.get("datasets") or []
+            entry["editions"] = [e.get("uri") for e in eds][:5]
+            target = eds[0]["uri"] if eds else uri + "/current"
+            jj = get(f"https://www.ons.gov.uk{target}/data").json()
+            entry["downloads"] = jj.get("downloads")
+            f = (jj.get("downloads") or [{}])[0].get("file")
+            if f:
+                furl = f"https://www.ons.gov.uk/file?uri={target}/{f}"
+                entry["file_url"] = furl
+                entry["peek"] = peek(furl)
         except Exception:  # noqa: BLE001
-            note(f"govuk:{path}", traceback.format_exc()[-600:])
-
-    # OECD and BIS test queries
-    tests = {
-        "oecd_gdp": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,/Q..GBR+USA+DEU+FRA+JPN+CAN+EA20.S1..B1GQ......GY.?startPeriod=2024-Q1&format=csvfilewithlabels",
-        "oecd_cpi": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,/GBR+USA+DEU+FRA+JPN+CAN+EA20.M.N.CPI.PA._T.N.GY?startPeriod=2025-01&format=csvfilewithlabels",
-        "oecd_unemp": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,/GBR+USA+DEU+FRA+JPN+CAN+EA20.UNE_LF_M...Y._T.Y_GE15..M?startPeriod=2025-01&format=csvfilewithlabels",
-        "oecd_10y": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,/GBR+USA+DEU+FRA+JPN+CAN+EA20.M.IRLT.PA.....?startPeriod=2025-01&format=csvfilewithlabels",
-        "bis_policy": "https://stats.bis.org/api/v1/data/WS_CBPOL/M.GB+US+XM+JP+CA?startPeriod=2025-01&format=csv",
-    }
-    for k, url in tests.items():
+            entry["error"] = traceback.format_exc()[-500:]
+        out[f"ons_dataset:{name}"] = entry
+        time.sleep(1)
+    for code in ["CFMBJ95", "CFMHSDE", "IUDLNPY"]:
         try:
-            r = get(url)
-            note(k, {"status": r.status_code, "head": r.text[:1500]})
+            s = boe_series(code)
+            out[f"boe:{code}"] = {"n": len(s["points"]), "last": s["points"][-3:]}
         except Exception as e:  # noqa: BLE001
-            note(k, str(e))
+            out[f"boe:{code}"] = str(e)
+    base = "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,/"
+    for key in ["Q.Y.GBR+USA.S1..B1GQ._Z...PC.GY.", "Q..GBR+USA.S1..B1GQ._Z._Z._Z.PC..T0102",
+                "Q.Y.GBR+USA.S1..B1GQ._Z._Z._Z.PC.GY.T0102", "all"]:
+        try:
+            r = get(base + key + "?startPeriod=2025-Q1&format=csvfilewithlabels&dimensionAtObservation=AllDimensions")
+            out[f"oecd_gdp:{key}"] = {"status": r.status_code, "lines": r.text.count("\n"), "head": r.text[:1200]}
+        except Exception as e:  # noqa: BLE001
+            out[f"oecd_gdp:{key}"] = str(e)
     return out
 
 
