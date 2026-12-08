@@ -1,0 +1,3653 @@
+{
+ "ons_search:claimant count": [
+  {
+   "cdid": "ZMQH",
+   "dataset_id": "LMS",
+   "title": "Male claimant count rate SA:Scotland - %",
+   "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmqh/lms"
+  },
+  {
+   "cdid": "ZMQF",
+   "dataset_id": "LMS",
+   "title": "Female claimant count rate SA:Wales - %",
+   "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmqf/lms"
+  },
+  {
+   "cdid": "ZMOQ",
+   "dataset_id": "LMS",
+   "title": "Female claimant count SA:London - thousands",
+   "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmoq/lms"
+  },
+  {
+   "cdid": "ZMOM",
+   "dataset_id": "LMS",
+   "title": "Female claimant count SA:East - thousands",
+   "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmom/lms"
+  },
+  {
+   "cdid": "ZMQE",
+   "dataset_id": "LMS",
+   "title": "Female claimant count SA:Wales - thousands",
+   "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmqe/lms"
+  },
+  {
+   "cdid": "ZMQL",
+   "dataset_id": "LMS",
+   "title": "Male claimant count rate SA:England - %",
+   "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmql/lms"
+  },
+  {
+   "cdid": "ZMQK",
+   "dataset_id": "LMS",
+   "title": "Male claimant count SA:England - thousands",
+   "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmqk/lms"
+  },
+  {
+   "cdid": "ZMOR",
+   "dataset_id": "LMS",
+   "title": "Female claimant count rate SA:London - %",
+   "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmor/lms"
+  },
+  {
+   "cdid": "ZMOL",
+   "dataset_id": "LMS",
+   "title": "Male claimant count rate SA:East - %",
+   "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmol/lms"
+  },
+  {
+   "cdid": "ZMOO",
+   "dataset_id": "LMS",
+   "title": "Male claimant count SA:London - thousands",
+   "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmoo/lms"
+  },
+  {
+   "cdid": "ZMON",
+   "dataset_id": "LMS",
+   "title": "Female claimant count rate SA:East - %",
+   "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmon/lms"
+  },
+  {
+   "cdid": "ZMQI",
+   "dataset_id": "LMS",
+   "title": "Female claimant count SA:Scotland - thousands",
+   "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmqi/lms"
+  },
+  {
+   "cdid": "ZMQN",
+   "dataset_id": "LMS",
+   "title": "Female claimant count rate SA:England - %",
+   "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmqn/lms"
+  },
+  {
+   "cdid": "ZMQM",
+   "dataset_id": "LMS",
+   "title": "Female claimant count SA:England - thousands",
+   "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmqm/lms"
+  },
+  {
+   "cdid": "ZMOK",
+   "dataset_id": "LMS",
+   "title": "Male claimant count SA:East - thousands",
+   "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmok/lms"
+  }
+ ],
+ "ons_search:construction output": [
+  {
+   "cdid": "DJP6",
+   "dataset_id": "PRDY",
+   "title": "Output per hour: Construction F SIC07, 2023=100, SA, UK",
+   "uri": "/employmentandlabourmarket/peopleinwork/labourproductivity/timeseries/djp6/prdy"
+  },
+  {
+   "cdid": "EW6K",
+   "dataset_id": "MM22",
+   "title": "PPI INDEX OUTPUT DOMESTIC - C2361 Concrete products for construction purposes 2015=100",
+   "uri": "/economy/inflationandpriceindices/timeseries/ew6k/mm22"
+  },
+  {
+   "cdid": "KLT6",
+   "dataset_id": "BB",
+   "title": "Total output at basic prices P.1 Construction A3 CP SA",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/klt6/bb"
+  },
+  {
+   "cdid": "EWLB",
+   "dataset_id": "PPI",
+   "title": "PPI INDEX OUTPUT DOMESTIC - C2892 Machinery for mining, quarrying and construction 2015=100",
+   "uri": "/economy/inflationandpriceindices/timeseries/ewlb/ppi"
+  },
+  {
+   "cdid": "EWLB",
+   "dataset_id": "MM22",
+   "title": "PPI INDEX OUTPUT DOMESTIC - C2892 Machinery for mining, quarrying and construction 2015=100",
+   "uri": "/economy/inflationandpriceindices/timeseries/ewlb/mm22"
+  },
+  {
+   "cdid": "DJD8",
+   "dataset_id": "PRDY",
+   "title": "Output per job: Construction F SIC07, 2023=100, SA, UK",
+   "uri": "/employmentandlabourmarket/peopleinwork/labourproductivity/timeseries/djd8/prdy"
+  },
+  {
+   "cdid": "EW6K",
+   "dataset_id": "PPI",
+   "title": "PPI INDEX OUTPUT DOMESTIC - C2361 Concrete products for construction purposes 2015=100",
+   "uri": "/economy/inflationandpriceindices/timeseries/ew6k/ppi"
+  },
+  {
+   "cdid": "EW6L",
+   "dataset_id": "PPI",
+   "title": "PPI INDEX OUTPUT DOMESTIC - C2362 Plaster products for construction purposes 2015=100",
+   "uri": "/economy/inflationandpriceindices/timeseries/ew6l/ppi"
+  },
+  {
+   "cdid": "DJP8",
+   "dataset_id": "PRDY",
+   "title": "Output per hour: Construction F SIC07, % change on Y, SA, UK",
+   "uri": "/employmentandlabourmarket/peopleinwork/labourproductivity/timeseries/djp8/prdy"
+  },
+  {
+   "cdid": "DJE2",
+   "dataset_id": "PRDY",
+   "title": "Output per job: Construction F SIC07, % change on Y, SA, UK",
+   "uri": "/employmentandlabourmarket/peopleinwork/labourproductivity/timeseries/dje2/prdy"
+  },
+  {
+   "cdid": "EW6C",
+   "dataset_id": "PPI",
+   "title": "PPI INDEX OUTPUT DOMESTIC - C2332 Bricks, tiles and construction products, in baked clay 2015=100",
+   "uri": "/economy/inflationandpriceindices/timeseries/ew6c/ppi"
+  },
+  {
+   "cdid": "HZW5",
+   "dataset_id": "SPPI",
+   "title": "SPPI INDEX OUTPUT DOMESTIC - N7732 Rental and leasing services of construction and civil engineering machinery and equ... 2015=100",
+   "uri": "/economy/inflationandpriceindices/timeseries/hzw5/sppi"
+  },
+  {
+   "cdid": "ZZ43",
+   "dataset_id": "PN2",
+   "title": "Construction, cont annual",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/zz43/pn2"
+  },
+  {
+   "cdid": "ZZ43",
+   "dataset_id": "PGDP",
+   "title": "Construction, cont annual",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/zz43/pgdp"
+  },
+  {
+   "cdid": "L4OD",
+   "dataset_id": "WGDP",
+   "title": "F : Construction: Weights:CVM",
+   "uri": "/economy/grossvalueaddedgva/timeseries/l4od/wgdp"
+  }
+ ],
+ "ons_search:GDP per head": [
+  {
+   "cdid": "N3Y8",
+   "dataset_id": "QNA",
+   "title": "GDP (Average) per head, q-on-q4 growth rate CVM SA %",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/n3y8/qna"
+  },
+  {
+   "cdid": "N3Y8",
+   "dataset_id": "UKEA",
+   "title": "GDP (Average) per head, q-on-q4 growth rate CVM SA %",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/n3y8/ukea"
+  },
+  {
+   "cdid": "N3Y8",
+   "dataset_id": "PN2",
+   "title": "GDP (Average) per head, q-on-q4 growth rate CVM SA %",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/n3y8/pn2"
+  },
+  {
+   "cdid": "N3Y6",
+   "dataset_id": "UKEA",
+   "title": "GDP (Average) per head, year on year growth rate CVM SA %",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/n3y6/ukea"
+  },
+  {
+   "cdid": "N3Y7",
+   "dataset_id": "QNA",
+   "title": "GDP (Average) per head, q-on-q growth rate CVM SA %",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/n3y7/qna"
+  },
+  {
+   "cdid": "N3Y6",
+   "dataset_id": "QNA",
+   "title": "GDP (Average) per head, year on year growth rate CVM SA %",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/n3y6/qna"
+  },
+  {
+   "cdid": "N3Y6",
+   "dataset_id": "PN2",
+   "title": "GDP (Average) per head, year on year growth rate CVM SA %",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/n3y6/pn2"
+  },
+  {
+   "cdid": "N3Y7",
+   "dataset_id": "PN2",
+   "title": "GDP (Average) per head, q-on-q growth rate CVM SA %",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/n3y7/pn2"
+  },
+  {
+   "cdid": "N3Y7",
+   "dataset_id": "UKEA",
+   "title": "GDP (Average) per head, q-on-q growth rate CVM SA %",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/n3y7/ukea"
+  },
+  {
+   "cdid": "N3Y3",
+   "dataset_id": "QNA",
+   "title": "GDP (Average) per head at market prices, year on year growth rate CP SA %",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/n3y3/qna"
+  },
+  {
+   "cdid": "N3Y4",
+   "dataset_id": "QNA",
+   "title": "GDP (Average) per head at market prices, q-on-q growth rate CP SA %",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/n3y4/qna"
+  },
+  {
+   "cdid": "N3Y5",
+   "dataset_id": "QNA",
+   "title": "GDP (Average) per head at market prices, q-on-q4 growth rate CP SA %",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/n3y5/qna"
+  },
+  {
+   "cdid": "N3Y5",
+   "dataset_id": "UKEA",
+   "title": "GDP (Average) per head at market prices, q-on-q4 growth rate CP SA %",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/n3y5/ukea"
+  },
+  {
+   "cdid": "N3Y4",
+   "dataset_id": "PN2",
+   "title": "GDP (Average) per head at market prices, q-on-q growth rate CP SA %",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/n3y4/pn2"
+  },
+  {
+   "cdid": "N3Y5",
+   "dataset_id": "PN2",
+   "title": "GDP (Average) per head at market prices, q-on-q4 growth rate CP SA %",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/n3y5/pn2"
+  }
+ ],
+ "ons_search:payrolled employees": [
+  {
+   "cdid": "YCCE",
+   "dataset_id": "LMS",
+   "title": "LFS: Temporary employees as a % of all employees: UK: Female: SA",
+   "uri": "/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ycce/lms"
+  },
+  {
+   "cdid": "YCCD",
+   "dataset_id": "LMS",
+   "title": "LFS: Temporary employees as a % of all employees: UK: Male: SA",
+   "uri": "/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/yccd/lms"
+  },
+  {
+   "cdid": "YCCC",
+   "dataset_id": "LMS",
+   "title": "LFS: Temporary employees as a % of all employees: UK: All: Thousands: SA",
+   "uri": "/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/yccc/lms"
+  },
+  {
+   "cdid": "YBGD",
+   "dataset_id": "BB",
+   "title": "Compensation of employees deflator (SA)",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/ybgd/bb"
+  },
+  {
+   "cdid": "ZZ7H",
+   "dataset_id": "PN2",
+   "title": "Compensation of employees, cont annual",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/zz7h/pn2"
+  },
+  {
+   "cdid": "HAAG",
+   "dataset_id": "BB",
+   "title": "AS:NP:D.1:Compensation of Employees",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/haag/bb"
+  },
+  {
+   "cdid": "ZZ7H",
+   "dataset_id": "QNA",
+   "title": "Compensation of employees, cont annual",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/zz7h/qna"
+  },
+  {
+   "cdid": "HAXM",
+   "dataset_id": "BB",
+   "title": "AS:HH:D.1:Compensation of Employees",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/haxm/bb"
+  },
+  {
+   "cdid": "QWPS",
+   "dataset_id": "QNA",
+   "title": "ESA95:CG:COFOG:D1 total compensation of employees",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/qwps/qna"
+  },
+  {
+   "cdid": "GQFY",
+   "dataset_id": "MQ5",
+   "title": "PEN: INC: Employees normal contributions",
+   "uri": "/economy/investmentspensionsandtrusts/timeseries/gqfy/mq5"
+  },
+  {
+   "cdid": "A2CT",
+   "dataset_id": "QNA",
+   "title": "PP: Compensation of employees, growth annual",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/a2ct/qna"
+  },
+  {
+   "cdid": "ZZ6Z",
+   "dataset_id": "QNA",
+   "title": "Compensation of employees, cont Q on Q",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/zz6z/qna"
+  },
+  {
+   "cdid": "ZZ8J",
+   "dataset_id": "PN2",
+   "title": "Revision: Compensation of employees, growth annual",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/zz8j/pn2"
+  },
+  {
+   "cdid": "ZZ6Z",
+   "dataset_id": "PN2",
+   "title": "Compensation of employees, cont Q on Q",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/zz6z/pn2"
+  },
+  {
+   "cdid": "A2CT",
+   "dataset_id": "PN2",
+   "title": "PP: Compensation of employees, growth annual",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/a2ct/pn2"
+  }
+ ],
+ "ons_search:public sector debt interest": [
+  {
+   "cdid": "JW3B",
+   "dataset_id": "PUSF",
+   "title": "PS: Public Sector Banks: Interest & dividends (net) from public sector: \u00a3m CPNSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/jw3b/pusf"
+  },
+  {
+   "cdid": "FSK9",
+   "dataset_id": "PUSF",
+   "title": "Public sector (ex): Debt service ratio: %",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/fsk9/pusf"
+  },
+  {
+   "cdid": "JMD6",
+   "dataset_id": "PUSF",
+   "title": "Public sector gross debt (excl public sector banks and BoE): Debt securities (excl gilts): \u00a3m CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/jmd6/pusf"
+  },
+  {
+   "cdid": "JMEQ",
+   "dataset_id": "PUSF",
+   "title": "Public Sector gross debt (excl public sector banks): \u00a3m: CP: NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/jmeq/pusf"
+  },
+  {
+   "cdid": "CWP4",
+   "dataset_id": "PUSF",
+   "title": "Public Sector Pensions: Consolidated Gross Debt: cross holdings of CG debt",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/cwp4/pusf"
+  },
+  {
+   "cdid": "ANSD",
+   "dataset_id": "PUSF",
+   "title": "GG: Interest & dividends (net) from public sector: \u00a3m CPNSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/ansd/pusf"
+  },
+  {
+   "cdid": "JMEL",
+   "dataset_id": "PUSF",
+   "title": "Public sector gross debt (excl public sector banks and BoE): Debt securities (excl gilts) and loans: \u00a3m CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/jmel/pusf"
+  },
+  {
+   "cdid": "KB3E",
+   "dataset_id": "PUSF",
+   "title": "PS: Interest & dividends (net) from public sector: \u00a3m CPNSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/kb3e/pusf"
+  },
+  {
+   "cdid": "ANNY",
+   "dataset_id": "PUSF",
+   "title": "CG: Interest & dividends (net) from public sector: \u00a3m CPNSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/anny/pusf"
+  },
+  {
+   "cdid": "MU73",
+   "dataset_id": "PUSF",
+   "title": "BoE: Interest & dividends (net) from public sector: \u00a3m CPNSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/mu73/pusf"
+  },
+  {
+   "cdid": "JMEK",
+   "dataset_id": "PUSF",
+   "title": "Public sector gross debt (excl public sector banks and BoE): Loans: \u00a3m CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/jmek/pusf"
+  },
+  {
+   "cdid": "JX9R",
+   "dataset_id": "PUSF",
+   "title": "PS: Public sector banks gross debt: \u00a3m CPNSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/jx9r/pusf"
+  },
+  {
+   "cdid": "JMEP",
+   "dataset_id": "PUSF",
+   "title": "Public Sector gross debt: Debt securities (excl gilts) and loans: \u00a3m: CP: NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/jmep/pusf"
+  },
+  {
+   "cdid": "JMD4",
+   "dataset_id": "PUSF",
+   "title": "Public sector gross debt (excl public sector banks and BoE): Currency and deposits: \u00a3m CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/jmd4/pusf"
+  },
+  {
+   "cdid": "JMD5",
+   "dataset_id": "PUSF",
+   "title": "Public sector gross debt (excl public sector banks and BoE): British government securities: \u00a3m CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/jmd5/pusf"
+  }
+ ],
+ "ons_search:interest payable central government": [
+  {
+   "cdid": "RNEV",
+   "dataset_id": "UKEA",
+   "title": "Central Government: Interest: CP SA",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/rnev/ukea"
+  },
+  {
+   "cdid": "NMCE",
+   "dataset_id": "BB",
+   "title": "Central government: D.41 interest received, \u00a3m CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicspending/timeseries/nmce/bb"
+  },
+  {
+   "cdid": "NMCE",
+   "dataset_id": "EDP2",
+   "title": "Central government: D.41 interest received, \u00a3m CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicspending/timeseries/nmce/edp2"
+  },
+  {
+   "cdid": "NAUN",
+   "dataset_id": "EDP4",
+   "title": "Central Government: AS: FLOW: Other accounts receivable/payable: CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicspending/timeseries/naun/edp4"
+  },
+  {
+   "cdid": "NAUN",
+   "dataset_id": "EDP2",
+   "title": "Central Government: AS: FLOW: Other accounts receivable/payable: CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicspending/timeseries/naun/edp2"
+  },
+  {
+   "cdid": "NAUN",
+   "dataset_id": "EDP1",
+   "title": "Central Government: AS: FLOW: Other accounts receivable/payable: CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicspending/timeseries/naun/edp1"
+  },
+  {
+   "cdid": "NAUN",
+   "dataset_id": "BB",
+   "title": "Central Government: AS: FLOW: Other accounts receivable/payable: CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicspending/timeseries/naun/bb"
+  },
+  {
+   "cdid": "NAUN",
+   "dataset_id": "UKEA",
+   "title": "Central Government: AS: FLOW: Other accounts receivable/payable: CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicspending/timeseries/naun/ukea"
+  },
+  {
+   "cdid": "NAUN",
+   "dataset_id": "EDP",
+   "title": "Central Government: AS: FLOW: Other accounts receivable/payable: CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicspending/timeseries/naun/edp"
+  },
+  {
+   "cdid": "NMCE",
+   "dataset_id": "UKEA",
+   "title": "Central government: D.41 interest received, \u00a3m CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicspending/timeseries/nmce/ukea"
+  },
+  {
+   "cdid": "NMCE",
+   "dataset_id": "EDP",
+   "title": "Central government: D.41 interest received, \u00a3m CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicspending/timeseries/nmce/edp"
+  },
+  {
+   "cdid": "NMCE",
+   "dataset_id": "EDP3",
+   "title": "Central government: D.41 interest received, \u00a3m CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicspending/timeseries/nmce/edp3"
+  },
+  {
+   "cdid": "NMCE",
+   "dataset_id": "EDP4",
+   "title": "Central government: D.41 interest received, \u00a3m CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicspending/timeseries/nmce/edp4"
+  },
+  {
+   "cdid": "NMCE",
+   "dataset_id": "EDP1",
+   "title": "Central government: D.41 interest received, \u00a3m CP NSA",
+   "uri": "/economy/governmentpublicsectorandtaxes/publicspending/timeseries/nmce/edp1"
+  },
+  {
+   "cdid": "I69N",
+   "dataset_id": "EDP1",
+   "title": "Central government: interest received excl. FISIM adjustments, \u00a3m CP NSA",
+   "uri": "/economy/grossdomesticproductgdp/timeseries/i69n/edp1"
+  }
+ ],
+ "ons_dataset:price index of private rents": {
+  "items": [
+   {
+    "title": "Index of Private Housing Rental Prices",
+    "uri": "/economy/inflationandpriceindices/datasets/indexofprivatehousingrentalpricesreferencetables/current"
+   }
+  ],
+  "page_status": 200,
+  "downloads": [
+   {
+    "file": "iphrpreferencetablejanuary2024accessible1.xlsx"
+   }
+  ],
+  "page_uri": "/economy/inflationandpriceindices/datasets/indexofprivatehousingrentalpricesreferencetables/current",
+  "file_url": "https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/indexofprivatehousingrentalpricesreferencetables/current/iphrpreferencetablejanuary2024accessible1.xlsx",
+  "peek": {
+   "status": 200,
+   "bytes": 139544,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8",
+   "sheets": [
+    "Cover sheet",
+    "Contents",
+    "Notes",
+    "Table 1",
+    "Table 2"
+   ],
+   "rows": {
+    "Cover sheet": [
+     [
+      "Experimental Index of Private Housing Re"
+     ],
+     [
+      "The data in this spreadsheet includes a "
+     ],
+     [
+      "Publication dates"
+     ],
+     [
+      "The data tables in this spreadsheet were"
+     ],
+     [
+      "This release has been discontinued. The "
+     ],
+     [
+      "Notes"
+     ],
+     [
+      "Some cells in the tables refer to notes "
+     ],
+     [
+      "Acronyms"
+     ],
+     [
+      "The following acronyms may be used throu"
+     ],
+     [
+      "IPHRP = Index of Private Housing Rental "
+     ],
+     [
+      "ONS = Office for National Statistics"
+     ],
+     [
+      "VOA = Valuation Office agency"
+     ],
+     [
+      "Source"
+     ],
+     [
+      "The IPHRP is constructed using administr"
+     ]
+    ],
+    "Contents": [
+     [
+      "Table of contents",
+      ""
+     ],
+     [
+      "To access a data table click on the work",
+      ""
+     ],
+     [
+      "Worksheet Number",
+      "Worksheet Title"
+     ],
+     [
+      "Table 1",
+      "Experimental Index of Private Housing Re"
+     ],
+     [
+      "Table 2",
+      "Experimental Index of Private Housing Re"
+     ]
+    ],
+    "Notes": [
+     [
+      "Notes",
+      ""
+     ],
+     [
+      "This worksheet contains one table.",
+      ""
+     ],
+     [
+      "Note number",
+      "Note text"
+     ],
+     [
+      "note 1",
+      "The data in this table is not seasonally"
+     ],
+     [
+      "note 2",
+      "The index level in January 2015 = 100."
+     ],
+     [
+      "note 3",
+      "Northern Ireland rental data are not ava"
+     ],
+     [
+      "note 4",
+      "The latest two monthly estimates for the"
+     ],
+     [
+      "note 5",
+      "From the release of September data on 17"
+     ],
+     [
+      "note 6",
+      "Some historical data may not be availabl"
+     ],
+     [
+      "note 7",
+      "The data in this table are all rounded t"
+     ]
+    ],
+    "Table 1": [
+     [
+      "Experimental Index of Private Housing Re",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "This worksheet contains one table. Some ",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "Time period and Region Code",
+      "United Kingdom [note 3] [note 4]",
+      "Great Britain",
+      "England",
+      "Wales",
+      "Scotland",
+      "Northern Ireland [note 3]",
+      "North East",
+      "North West",
+      "Yorkshire and The Humber",
+      "East Midlands",
+      "West Midlands",
+      "East ",
+      "London",
+      "South East",
+      "South West",
+      "UK excluding London [note 3] [note 4]",
+      "GB excluding London",
+      "England excluding London"
+     ],
+     [
+      "Region Code",
+      "K02000001",
+      "K03000001",
+      "E92000001",
+      "W92000004",
+      "S92000003",
+      "N92000002",
+      "E12000001",
+      "E12000002",
+      "E12000003",
+      "E12000004",
+      "E12000005",
+      "E12000006",
+      "E12000007",
+      "E12000008",
+      "E12000009",
+      "[z]",
+      "[z]",
+      "[z]"
+     ],
+     [
+      "2005-01-01 00:00:00",
+      "[x]",
+      "[x]",
+      "81.52017964974895",
+      "[x]",
+      "[x]",
+      "[x]",
+      "86.11056536296515",
+      "88.60060884342664",
+      "84.93071231490427",
+      "87.99463502344115",
+      "87.58960021695347",
+      "85.35921702894757",
+      "75.52898677304684",
+      "82.8892253792654",
+      "82.91700739891044",
+      "[x]",
+      "[x]",
+      "85.07111777582641"
+     ],
+     [
+      "2005-02-01 00:00:00",
+      "[x]",
+      "[x]",
+      "81.61551528585383",
+      "[x]",
+      "[x]",
+      "[x]",
+      "86.38698919656058",
+      "88.55352571604539",
+      "85.25940210658135",
+      "88.38953781472624",
+      "87.70023076456091",
+      "85.46230752380029",
+      "75.48309469797402",
+      "82.91877656290129",
+      "83.41189215699889",
+      "[x]",
+      "[x]",
+      "85.25333975786747"
+     ],
+     [
+      "2005-03-01 00:00:00",
+      "[x]",
+      "[x]",
+      "81.66200069505874",
+      "[x]",
+      "[x]",
+      "[x]",
+      "86.51239725883192",
+      "88.55889741752513",
+      "85.36759661664415",
+      "88.38749470735462",
+      "87.88470405543319",
+      "85.43361625823619",
+      "75.50185690009445",
+      "82.98459930012932",
+      "83.51094000435637",
+      "[x]",
+      "[x]",
+      "85.31683270369855"
+     ],
+     [
+      "2005-04-01 00:00:00",
+      "[x]",
+      "[x]",
+      "81.82873382771102",
+      "[x]",
+      "[x]",
+      "[x]",
+      "87.00661749998247",
+      "88.62403706224259",
+      "85.61682102213133",
+      "88.83108146185097",
+      "88.05575493230113",
+      "85.6599541259441",
+      "75.61965338022527",
+      "83.09841633262735",
+      "83.72497294490941",
+      "[x]",
+      "[x]",
+      "85.513439803614"
+     ],
+     [
+      "2005-05-01 00:00:00",
+      "[x]",
+      "[x]",
+      "81.98131435378599",
+      "[x]",
+      "[x]",
+      "[x]",
+      "87.22041404780249",
+      "88.73825605460594",
+      "85.73917358431487",
+      "89.26553284877579",
+      "88.26571255971383",
+      "85.9849251725981",
+      "75.57070286381003",
+      "83.43283542797113",
+      "84.0290109266173",
+      "[x]",
+      "[x]",
+      "85.78997778077814"
+     ],
+     [
+      "2005-06-01 00:00:00",
+      "[x]",
+      "[x]",
+      "82.10999767850937",
+      "[x]",
+      "[x]",
+      "[x]",
+      "87.43901146825242",
+      "89.0224418565563",
+      "86.00972954271458",
+      "89.40766653963253",
+      "88.44915667499153",
+      "86.34811546068131",
+      "75.58692612109286",
+      "83.45591569628597",
+      "84.3230092763813",
+      "[x]",
+      "[x]",
+      "85.9877570463404"
+     ],
+     [
+      "2005-07-01 00:00:00",
+      "[x]",
+      "[x]",
+      "82.30411955579562",
+      "[x]",
+      "[x]",
+      "[x]",
+      "87.4750648378375",
+      "89.13291172997256",
+      "86.2039525987731",
+      "89.5574841496832",
+      "88.64853238936396",
+      "86.90017942723357",
+      "75.72748308249487",
+      "83.67819151112245",
+      "84.4729103201347",
+      "[x]",
+      "[x]",
+      "86.21455802676476"
+     ],
+     [
+      "2005-08-01 00:00:00",
+      "[x]",
+      "[x]",
+      "82.51325120552302",
+      "[x]",
+      "[x]",
+      "[x]",
+      "87.5882835015604",
+      "89.17133673931603",
+      "86.43323877454576",
+      "89.73409209340677",
+      "88.86874762323595",
+      "87.2045917079366",
+      "75.96911027766285",
+      "83.77758496796818",
+      "84.79723016872772",
+      "[x]",
+      "[x]",
+      "86.40329516180452"
+     ],
+     [
+      "2005-09-01 00:00:00",
+      "[x]",
+      "[x]",
+      "82.73048555852675",
+      "[x]",
+      "[x]",
+      "[x]",
+      "87.928637048553",
+      "89.36627768303332",
+      "86.702294329548",
+      "89.78619847451783",
+      "89.05871941469348",
+      "87.44854453967218",
+      "76.17558466559645",
+      "83.98417544174681",
+      "85.09392904329361",
+      "[x]",
+      "[x]",
+      "86.62678348046065"
+     ],
+     [
+      "2005-10-01 00:00:00",
+      "[x]",
+      "[x]",
+      "82.84965516959593",
+      "[x]",
+      "[x]",
+      "[x]",
+      "88.13932958176865",
+      "89.4915822107639",
+      "86.97152058414886",
+      "90.06789792520507",
+      "89.18591457032926",
+      "87.67817521144515",
+      "76.2386214091873",
+      "84.06645370049065",
+      "85.20669389645053",
+      "[x]",
+      "[x]",
+      "86.7803456511412"
+     ]
+    ],
+    "Table 2": [
+     [
+      "Experimental Index of Private Housing Re",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "This worksheet contains one table. Some ",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "Time period and Region Code",
+      "United Kingdom [note 3] [note 4]",
+      "Great Britain",
+      "England",
+      "Wales",
+      "Scotland",
+      "Northern Ireland [note 3]",
+      "North East",
+      "North West",
+      "Yorkshire and The Humber",
+      "East Midlands",
+      "West Midlands",
+      "East ",
+      "London",
+      "South East",
+      "South West",
+      "UK excluding London [note 3] [note 4]",
+      "GB excluding London",
+      "England excluding London"
+     ],
+     [
+      "Region Code",
+      "K02000001",
+      "K03000001",
+      "E92000001",
+      "W92000004",
+      "S92000003",
+      "N92000002",
+      "E12000001",
+      "E12000002",
+      "E12000003",
+      "E12000004",
+      "E12000005",
+      "E12000006",
+      "E12000007",
+      "E12000008",
+      "E12000009",
+      "[z]",
+      "[z]",
+      "[z]"
+     ],
+     [
+      "2006-01-01 00:00:00",
+      "[x]",
+      "[x]",
+      "2.4777133105942877",
+      "[x]",
+      "[x]",
+      "[x]",
+      "3.3371583224399823",
+      "1.8709658888640766",
+      "3.23918452087322",
+      "3.132222452399909",
+      "2.9420498296875013",
+      "3.673304640468764",
+      "1.7198742950765085",
+      "2.183828745018781",
+      "3.7287451038036794",
+      "[x]",
+      "[x]",
+      "2.8924471531192144"
+     ],
+     [
+      "2006-02-01 00:00:00",
+      "[x]",
+      "[x]",
+      "2.5051221351439557",
+      "[x]",
+      "[x]",
+      "[x]",
+      "3.1825786449649174",
+      "2.1355481809967625",
+      "3.102433194085676",
+      "2.696535976004536",
+      "2.879410437353952",
+      "3.663349488110286",
+      "1.967857118419317",
+      "2.254882570138053",
+      "3.2201394923864637",
+      "[x]",
+      "[x]",
+      "2.799496230868223"
+     ],
+     [
+      "2006-03-01 00:00:00",
+      "[x]",
+      "[x]",
+      "2.6235217572198963",
+      "[x]",
+      "[x]",
+      "[x]",
+      "3.2875341227472155",
+      "2.2339261086258966",
+      "3.341960748699256",
+      "2.8922595633541364",
+      "2.762027244441096",
+      "3.986438704717691",
+      "2.0596410560393594",
+      "2.363998421838128",
+      "3.3067011630283956",
+      "[x]",
+      "[x]",
+      "2.9305637434819847"
+     ],
+     [
+      "2006-04-01 00:00:00",
+      "[x]",
+      "[x]",
+      "2.611528277167037",
+      "[x]",
+      "[x]",
+      "[x]",
+      "2.806346903428545",
+      "2.2136968706751725",
+      "3.0653720783335445",
+      "2.5624002455286417",
+      "2.7280609401855225",
+      "3.8138456208570704",
+      "2.16541116525768",
+      "2.5054969719973266",
+      "3.194990162465014",
+      "[x]",
+      "[x]",
+      "2.8561429783145043"
+     ],
+     [
+      "2006-05-01 00:00:00",
+      "[x]",
+      "[x]",
+      "2.615163557331213",
+      "[x]",
+      "[x]",
+      "[x]",
+      "2.829189540636625",
+      "2.214084946645883",
+      "3.17468474256134",
+      "2.3133724208562216",
+      "2.684559528155673",
+      "3.6147948801842524",
+      "2.434173081556909",
+      "2.3769506861411323",
+      "2.7944661217584925",
+      "[x]",
+      "[x]",
+      "2.715119949254082"
+     ],
+     [
+      "2006-06-01 00:00:00",
+      "[x]",
+      "[x]",
+      "2.5914543677661728",
+      "[x]",
+      "[x]",
+      "[x]",
+      "3.081835777520932",
+      "1.8720707091319015",
+      "2.9704593134479893",
+      "2.112386532467981",
+      "2.6087015655211414",
+      "3.4093983958927194",
+      "2.610532068142144",
+      "2.395806066129609",
+      "2.5759770436920872",
+      "[x]",
+      "[x]",
+      "2.5845672537183155"
+     ],
+     [
+      "2006-07-01 00:00:00",
+      "[x]",
+      "[x]",
+      "2.567010921869185",
+      "[x]",
+      "[x]",
+      "[x]",
+      "3.288629014960392",
+      "1.7268064075882747",
+      "3.0991208733818656",
+      "2.0571541163384888",
+      "2.587060529354334",
+      "2.9254346803370352",
+      "2.7581142928018174",
+      "2.2920200928089685",
+      "2.4802350024521687",
+      "[x]",
+      "[x]",
+      "2.4704612710158647"
+     ],
+     [
+      "2006-08-01 00:00:00",
+      "[x]",
+      "[x]",
+      "2.4885285111890396",
+      "[x]",
+      "[x]",
+      "[x]",
+      "3.421405377059826",
+      "1.8520638405128453",
+      "3.494556187359193",
+      "2.0873347994823392",
+      "2.4704142572937826",
+      "2.755301449037627",
+      "2.5304088927594233",
+      "2.299682161541295",
+      "2.323117273528563",
+      "[x]",
+      "[x]",
+      "2.4703631791931366"
+     ],
+     [
+      "2006-09-01 00:00:00",
+      "[x]",
+      "[x]",
+      "2.4126575814320184",
+      "[x]",
+      "[x]",
+      "[x]",
+      "3.056754263297358",
+      "1.8151712062452492",
+      "3.3332430189453777",
+      "2.304885791780564",
+      "2.4745703054102726",
+      "2.8413913978199288",
+      "2.3198352468782426",
+      "2.295190704941199",
+      "2.3198039509543666",
+      "[x]",
+      "[x]",
+      "2.463864111799981"
+     ],
+     [
+      "2006-10-01 00:00:00",
+      "[x]",
+      "[x]",
+      "2.34435287789468",
+      "[x]",
+      "[x]",
+      "[x]",
+      "2.8224808950220748",
+      "1.8279609188394375",
+      "2.9448039508129678",
+      "2.2400979682833504",
+      "2.530210858467862",
+      "2.5746909819829753",
+      "2.2693986974983993",
+      "2.328575846584769",
+      "2.2648668671984873",
+      "[x]",
+      "[x]",
+      "2.384543054193637"
+     ]
+    ]
+   }
+  }
+ },
+ "ons_dataset:house building UK permanent dwellings": {
+  "items": []
+ },
+ "ons_dataset:house price to residence-based earnings ratio": {
+  "items": [
+   {
+    "title": "Residence Based Travel to Work Area - ASHE: Table 12",
+    "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/residencebasedtraveltoworkareaashetable12/2008"
+   },
+   {
+    "title": "Residence Based Travel to Work Area - ASHE: Table 12",
+    "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/residencebasedtraveltoworkareaashetable12/2009"
+   },
+   {
+    "title": "Residence Based Travel to Work Area - ASHE: Table 12",
+    "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/residencebasedtraveltoworkareaashetable12/2004"
+   },
+   {
+    "title": "Residence Based Travel to Work Area - ASHE: Table 12",
+    "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/residencebasedtraveltoworkareaashetable12/2012revised"
+   },
+   {
+    "title": "Residence Based Travel to Work Area - ASHE: Table 12",
+    "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/residencebasedtraveltoworkareaashetable12/2005"
+   }
+  ],
+  "page_status": 200,
+  "downloads": [
+   {
+    "title": "2008",
+    "file": "2008-table-12.zip"
+   }
+  ],
+  "page_uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/residencebasedtraveltoworkareaashetable12/2008",
+  "file_url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/residencebasedtraveltoworkareaashetable12/2008/2008-table-12.zip",
+  "peek": {
+   "error": "Traceback (most recent call last):\n  File \"/home/runner/work/uk-macro-economy/uk-macro-economy/scripts/fetch.py\", line 577, in peek\n    xl = pd.ExcelFile(io.BytesIO(r.content), engine=engine)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/io/excel/_base.py\", line 1688, in __init__\n    engine = config[\"io\"][\"excel\"][ext][\"reader\"]\n             ~~~~~~~~~~~~~~~~~~~~~^^^^^\nKeyError: 'zip'\n"
+  }
+ },
+ "ons_dataset:claimant count": {
+  "items": [
+   {
+    "title": "Claimant Count: CLA01",
+    "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/datasets/claimantcountcla01/current"
+   },
+   {
+    "title": "Claimant Count denominators:  S03 ",
+    "uri": "/employmentandlabourmarket/peoplenotinwork/unemployment/datasets/workplacebaseddenominatorsusedfortheclaimantcountforregionallabourmarketstatisticss03/current"
+   },
+   {
+    "title": "Claimant Count revisions triangle: CLA03",
+    "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/datasets/claimantcountrevisionstrianglecla02/current"
+   },
+   {
+    "title": "Claimant Count by age group: CLA02",
+    "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/datasets/cla02claimantcountbyagegroup/current"
+   },
+   {
+    "title": "Claimant Count by parliamentary constituency (experimental): CC02",
+    "uri": "/employmentandlabourmarket/peoplenotinwork/unemployment/datasets/claimantcountbyparliamentaryconstituencyexperimental/current"
+   }
+  ],
+  "page_status": 429
+ },
+ "ons_dataset:earnings and employment from PAYE": {
+  "items": []
+ },
+ "govuk:/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above": {
+  "attachments": [
+   {
+    "title": "UK monthly property transactions commentary\t",
+    "url": "/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above/uk-monthly-property-transactions-commentary--2"
+   },
+   {
+    "title": "UK monthly property transactions tables",
+    "url": "https://assets.publishing.service.gov.uk/media/6b05796055463ce16d4c7d6a/MPT_Tab_Nov_26.ods"
+   },
+   {
+    "title": "UK monthly property transactions background and references",
+    "url": "/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above/uk-monthly-property-transactions-background-and-references"
+   }
+  ],
+  "peeks": {
+   "UK monthly property transactions commentary\t": {
+    "error": ".12.16/x64/lib/python3.12/site-packages/requests/models.py\", line 514, in prepare_url\n    raise MissingSchema(\nrequests.exceptions.MissingSchema: Invalid URL '/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above/uk-monthly-property-transactions-commentary--2': No scheme supplied. Perhaps you meant https:///government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above/uk-monthly-property-transactions-commentary--2?\n"
+   },
+   "UK monthly property transactions tables": {
+    "status": 200,
+    "bytes": 62208,
+    "type": "application/vnd.oasis.opendocument.spreadsheet",
+    "sheets": [
+     "Document_contents",
+     "Residential_financial_year",
+     "Residential_quarterly",
+     "Residential_monthly",
+     "Non-residential_financial_year",
+     "Non-residential_quarterly",
+     "Non-residential_monthly",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#Stats",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#Graphs",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#Headlines",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#Briefing_Tables",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#WF_log",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#SDLT_Data",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#Totals",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#LBTT_Data",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#LTT_Data",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#GF_CM",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#C&R",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#X12ARIMA",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#Actual_Cir_(Rounded)",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#Index",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#Document_contents",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#Residential_financial_year",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#Residential_quarterly",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#Residential_monthly",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#Non-residential_financial_year",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#Non-residential_quarterly",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#Non-residential_monthly",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#R1_Background",
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#R2_Reference"
+    ],
+    "rows": {
+     "Document_contents": [
+      [
+       "Worksheet title",
+       "What is contained within the worksheet"
+      ],
+      [
+       "Table 1. Residential property transactio",
+       "A table of residential property transact"
+      ],
+      [
+       "Table 2. Residential property transactio",
+       "A table of residential property transact"
+      ],
+      [
+       "Table 3. Residential property transactio",
+       "A table of residential property transact"
+      ],
+      [
+       "Table 4. Non-residential property transa",
+       "A table of non-residential property tran"
+      ],
+      [
+       "Table 5. Non-residential property transa",
+       "A table of non-residential property tran"
+      ],
+      [
+       "Table 6. Non-residential property transa",
+       "A table of non-residential property tran"
+      ],
+      [
+       "End of worksheet.",
+       ""
+      ]
+     ],
+     "Residential_financial_year": [
+      [
+       "Table 1. Residential property transactio",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Table 1 includes residential transaction",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "UK totals are provided in column F and s",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Transactions statistics are reported bas",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "From July 2021, transactions during the ",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Financial Year",
+       "England",
+       "Scotland",
+       "Wales",
+       "Northern Ireland",
+       "UK",
+       "UK (seasonally adjusted)"
+      ],
+      [
+       "2005 to 2006",
+       "1209080",
+       "131240",
+       "59880",
+       "43920",
+       "1444120",
+       "1444100"
+      ],
+      [
+       "2006 to 2007",
+       "1433200",
+       "146240",
+       "72290",
+       "50980",
+       "1702710",
+       "1710160"
+      ],
+      [
+       "2007 to 2008",
+       "1256540",
+       "143340",
+       "63050",
+       "29880",
+       "1492810",
+       "1473950"
+      ],
+      [
+       "2008 to 2009",
+       "664250",
+       "83990",
+       "35030",
+       "12790",
+       "796060",
+       "792880"
+      ],
+      [
+       "2009 to 2010",
+       "770600",
+       "73510",
+       "37580",
+       "15290",
+       "896980",
+       "892930"
+      ],
+      [
+       "2010 to 2011",
+       "755160",
+       "72140",
+       "37230",
+       "14190",
+       "878720",
+       "876280"
+      ],
+      [
+       "2011 to 2012",
+       "794170",
+       "73090",
+       "38990",
+       "14710",
+       "920960",
+       "915970"
+      ],
+      [
+       "2012 to 2013",
+       "799620",
+       "73740",
+       "39210",
+       "15780",
+       "928350",
+       "929250"
+      ]
+     ],
+     "Residential_quarterly": [
+      [
+       "Table 2. Residential property transactio",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Table 2 includes residential transaction",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "UK totals are provided in column G and s",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Transactions statistics are reported bas",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "From July 2021, transactions during the ",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Calendar Quarter",
+       "England",
+       "Scotland",
+       "Wales",
+       "Northern Ireland",
+       "UK",
+       "UK (seasonally adjusted)"
+      ],
+      [
+       "2005 Quarter 2",
+       "283570",
+       "32840",
+       "14110",
+       "10340",
+       "340860",
+       "332410"
+      ],
+      [
+       "2005 Quarter 3",
+       "322520",
+       "37040",
+       "15730",
+       "11590",
+       "386880",
+       "346670"
+      ],
+      [
+       "2005 Quarter 4",
+       "319370",
+       "34530",
+       "16130",
+       "11670",
+       "381700",
+       "366900"
+      ],
+      [
+       "2006 Quarter 1",
+       "283620",
+       "26830",
+       "13910",
+       "10320",
+       "334680",
+       "398120"
+      ],
+      [
+       "2006 Quarter 2",
+       "350020",
+       "38350",
+       "17730",
+       "13170",
+       "419270",
+       "405650"
+      ],
+      [
+       "2006 Quarter 3",
+       "384790",
+       "40150",
+       "19090",
+       "13120",
+       "457150",
+       "425080"
+      ],
+      [
+       "2006 Quarter 4",
+       "386280",
+       "39070",
+       "20280",
+       "13720",
+       "459350",
+       "439620"
+      ],
+      [
+       "2007 Quarter 1",
+       "312110",
+       "28670",
+       "15190",
+       "10970",
+       "366940",
+       "439810"
+      ]
+     ],
+     "Residential_monthly": [
+      [
+       "Table 3. Residential property transactio",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Table 3 includes residential transaction",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "UK totals are provided in column F and s",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Transactions statistics are reported bas",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "From July 2021, transactions during the ",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Month and year",
+       "England",
+       "Scotland",
+       "Wales",
+       "Northern Ireland",
+       "UK",
+       "UK (seasonally adjusted)"
+      ],
+      [
+       "April 2005",
+       "88840",
+       "10540",
+       "4520",
+       "3290",
+       "107190",
+       "109680"
+      ],
+      [
+       "May 2005",
+       "91030",
+       "10180",
+       "4540",
+       "3260",
+       "109010",
+       "110270"
+      ],
+      [
+       "June 2005",
+       "103700",
+       "12120",
+       "5050",
+       "3790",
+       "124660",
+       "112460"
+      ],
+      [
+       "July 2005",
+       "107770",
+       "12530",
+       "5160",
+       "3710",
+       "129170",
+       "113610"
+      ],
+      [
+       "August 2005",
+       "107040",
+       "12000",
+       "5200",
+       "3910",
+       "128150",
+       "115470"
+      ],
+      [
+       "September 2005",
+       "107710",
+       "12510",
+       "5370",
+       "3970",
+       "129560",
+       "117590"
+      ],
+      [
+       "October 2005",
+       "100650",
+       "11410",
+       "5090",
+       "3710",
+       "120860",
+       "120990"
+      ],
+      [
+       "November 2005",
+       "103570",
+       "11690",
+       "5290",
+       "3990",
+       "124540",
+       "119270"
+      ]
+     ],
+     "Non-residential_financial_year": [
+      [
+       "Table 4. Non-residential property transa",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Table 4 includes non-residential transac",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "UK totals are provided in column F and s",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Transactions statistics are reported bas",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "From July 2021, transactions during the ",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Financial Year",
+       "England",
+       "Scotland",
+       "Wales",
+       "Northern Ireland",
+       "UK",
+       "UK (seasonally adjusted)"
+      ],
+      [
+       "2005 to 2006",
+       "112700",
+       "10190",
+       "6190",
+       "5060",
+       "134140",
+       "133400"
+      ],
+      [
+       "2006 to 2007",
+       "113310",
+       "11130",
+       "6440",
+       "5340",
+       "136220",
+       "136820"
+      ],
+      [
+       "2007 to 2008",
+       "114570",
+       "12320",
+       "6340",
+       "4610",
+       "137840",
+       "138380"
+      ],
+      [
+       "2008 to 2009",
+       "86750",
+       "9430",
+       "4800",
+       "2600",
+       "103580",
+       "102920"
+      ],
+      [
+       "2009 to 2010",
+       "78190",
+       "7810",
+       "4140",
+       "1950",
+       "92090",
+       "91990"
+      ],
+      [
+       "2010 to 2011",
+       "84110",
+       "8370",
+       "4370",
+       "2040",
+       "98890",
+       "98810"
+      ],
+      [
+       "2011 to 2012",
+       "84100",
+       "8010",
+       "4330",
+       "1980",
+       "98420",
+       "98070"
+      ],
+      [
+       "2012 to 2013",
+       "83940",
+       "8050",
+       "4130",
+       "2180",
+       "98300",
+       "98720"
+      ]
+     ],
+     "Non-residential_quarterly": [
+      [
+       "Table 5. Non-residential property transa",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Table 5 includes non-residential transac",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "UK totals are provided in column G and s",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Transactions statistics are reported bas",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "From July 2021, transactions during the ",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Calendar Quarter",
+       "England",
+       "Scotland",
+       "Wales",
+       "Northern Ireland",
+       "UK",
+       "UK (seasonally adjusted)"
+      ],
+      [
+       "2005 Quarter 2",
+       "27780",
+       "2400",
+       "1520",
+       "1350",
+       "33050",
+       "32870"
+      ],
+      [
+       "2005 Quarter 3",
+       "28630",
+       "2450",
+       "1590",
+       "1230",
+       "33900",
+       "34170"
+      ],
+      [
+       "2005 Quarter 4",
+       "27830",
+       "2590",
+       "1560",
+       "1280",
+       "33260",
+       "32810"
+      ],
+      [
+       "2006 Quarter 1",
+       "28460",
+       "2750",
+       "1520",
+       "1200",
+       "33930",
+       "33550"
+      ],
+      [
+       "2006 Quarter 2",
+       "28120",
+       "2580",
+       "1630",
+       "1390",
+       "33720",
+       "33780"
+      ],
+      [
+       "2006 Quarter 3",
+       "27250",
+       "2530",
+       "1470",
+       "1150",
+       "32400",
+       "33530"
+      ],
+      [
+       "2006 Quarter 4",
+       "29190",
+       "3020",
+       "1700",
+       "1460",
+       "35370",
+       "34700"
+      ],
+      [
+       "2007 Quarter 1",
+       "28750",
+       "3000",
+       "1640",
+       "1340",
+       "34730",
+       "34810"
+      ]
+     ],
+     "Non-residential_monthly": [
+      [
+       "Table 6. Non-residential property transa",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Table 6 includes non-residential transac",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "UK totals are provided in column F and s",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Transactions statistics are reported bas",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "From July 2021, transactions during the ",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Month and year",
+       "England",
+       "Scotland",
+       "Wales",
+       "Northern Ireland",
+       "UK",
+       "UK (seasonally adjusted)"
+      ],
+      [
+       "April 2005",
+       "9200",
+       "800",
+       "510",
+       "410",
+       "10920",
+       "10410"
+      ],
+      [
+       "May 2005",
+       "8620",
+       "810",
+       "490",
+       "470",
+       "10390",
+       "11160"
+      ],
+      [
+       "June 2005",
+       "9960",
+       "790",
+       "520",
+       "470",
+       "11740",
+       "11300"
+      ],
+      [
+       "July 2005",
+       "10120",
+       "880",
+       "550",
+       "450",
+       "12000",
+       "12220"
+      ],
+      [
+       "August 2005",
+       "9100",
+       "770",
+       "540",
+       "360",
+       "10770",
+       "11090"
+      ],
+      [
+       "September 2005",
+       "9410",
+       "800",
+       "500",
+       "420",
+       "11130",
+       "10860"
+      ],
+      [
+       "October 2005",
+       "8710",
+       "770",
+       "490",
+       "410",
+       "10380",
+       "10970"
+      ],
+      [
+       "November 2005",
+       "9400",
+       "900",
+       "520",
+       "440",
+       "11260",
+       "10700"
+      ]
+     ],
+     "'file://fastpkai2/tgi/KAI-Indirect%20Taxes/Stamp%20Taxes%20Cross%20Cutting/NatStats_Published/Monthly_2021/12_Dec21/MPT_Work_File_Dec_21.xlsx'#Stats": []
+    }
+   },
+   "UK monthly property transactions background and references": {
+    "error": "2/site-packages/requests/models.py\", line 514, in prepare_url\n    raise MissingSchema(\nrequests.exceptions.MissingSchema: Invalid URL '/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above/uk-monthly-property-transactions-background-and-references': No scheme supplied. Perhaps you meant https:///government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above/uk-monthly-property-transactions-background-and-references?\n"
+   }
+  }
+ },
+ "govuk:/government/statistical-data-sets/live-tables-on-house-building": {
+  "attachments": [
+   {
+    "title": "Table 254: permanent dwellings completed, by house and flat, number of bedroom and tenure, England",
+    "url": "https://assets.publishing.service.gov.uk/media/6ab3e2a1fceb6fb3a65010cd/LiveTable254.ods"
+   },
+   {
+    "title": "Table 208: permanent dwellings started, by tenure and country",
+    "url": "https://assets.publishing.service.gov.uk/media/5d94afaaed915d55458b9d84/Discontinued-LiveTable208.xlsx"
+   },
+   {
+    "title": "Table 209: permanent dwellings completed, by tenure and country",
+    "url": "https://assets.publishing.service.gov.uk/media/5d94afb5ed915d553e246541/Discontinued-LiveTable209.xlsx"
+   },
+   {
+    "title": "Table 211: permanent dwellings started and completed, by tenure, United Kingdom (quarterly)",
+    "url": "https://assets.publishing.service.gov.uk/media/5d94afbeed915d55426cc7af/Discontinued-LiveTable211.xlsx"
+   },
+   {
+    "title": "Table 212: permanent dwellings started and completed, by tenure, Great Britain (quarterly)",
+    "url": "https://assets.publishing.service.gov.uk/media/5d94afcb40f0b6422fe27d2b/Discontinued-LiveTable212.xlsx"
+   },
+   {
+    "title": "Table 213: permanent dwellings started and completed, by tenure, England (quarterly)",
+    "url": "https://assets.publishing.service.gov.uk/media/6ab3e256a9c3d267bcccedc1/LiveTable213.ods"
+   },
+   {
+    "title": "Table 214: permanent dwellings started and completed, by tenure, Wales (quarterly)",
+    "url": "https://assets.publishing.service.gov.uk/media/5d94afd8e5274a1b22b1dc07/Discontinued-LiveTable214.xlsx"
+   },
+   {
+    "title": "Table 215: permanent dwellings started and completed, by tenure, Scotland (quarterly)",
+    "url": "https://assets.publishing.service.gov.uk/media/5d94afe340f0b6422dcfa957/Discontinued-LiveTable215.xlsx"
+   },
+   {
+    "title": "Table 216: permanent dwellings started and completed, by tenure, Northern Ireland (quarterly)",
+    "url": "https://assets.publishing.service.gov.uk/media/5d94afeded915d5539c5cc45/Discontinued-LiveTable216.xlsx"
+   },
+   {
+    "title": "Table 222: permanent dwellings started and completed, by tenure, England (quarterly seasonally adjusted)",
+    "url": "https://assets.publishing.service.gov.uk/media/6ab3e26d997a4b2950ccedf7/LiveTable222.ods"
+   },
+   {
+    "title": "Table 241: permanent dwellings completed, by tenure, United Kingdom, historical calendar year series",
+    "url": "https://assets.publishing.service.gov.uk/media/5d94affaed915d55461b180a/Discontinued-LiveTable241.xlsx"
+   },
+   {
+    "title": "Table 244: permanent dwellings started and completed, by tenure, England, historical calendar year series",
+    "url": "https://assets.publishing.service.gov.uk/media/6ab3e27a997a4b2950ccedf8/LiveTable244.ods"
+   },
+   {
+    "title": "Table 245: permanent dwellings completed, by tenure, Wales, historical calendar year series",
+    "url": "https://assets.publishing.service.gov.uk/media/5d94b006e5274a1b2c54be4e/Discontinued-LiveTable245.xlsx"
+   },
+   {
+    "title": "Table 246: permanent dwellings completed, by tenure, Scotland, historical calendar year series",
+    "url": "https://assets.publishing.service.gov.uk/media/5d94b012ed915d5540d5b08e/Discontinued-LiveTable246.xlsx"
+   },
+   {
+    "title": "Table 247: permanent dwellings completed, by tenure, Northern Ireland, historical calendar year series",
+    "url": "https://assets.publishing.service.gov.uk/media/5d94b01fed915d55461b180b/Discontinued-LiveTable247.xlsx"
+   },
+   {
+    "title": "Table 253: permanent dwellings started and completed, by tenure and district",
+    "url": "https://assets.publishing.service.gov.uk/media/6ab3e288734e2435f202ef4e/LiveTable253.ods"
+   },
+   {
+    "title": "Table 253a: permanent dwellings started and completed, by tenure and district (quarterly)",
+    "url": "https://assets.publishing.service.gov.uk/media/6ab3e296fe72ed1e2b02ef82/LiveTable253a.ods"
+   },
+   {
+    "title": "Table 217: permanent dwellings started and completed by tenure and region (quarterly)",
+    "url": "https://assets.publishing.service.gov.uk/media/6ab3e261997a4b2950ccedf6/LiveTable217.ods"
+   },
+   {
+    "title": "Table 231: permanent dwellings started, by tenure and region",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7b000b40f0b66eab99e342/LiveTable231_final.xls"
+   },
+   {
+    "title": "Table 232: permanent dwellings completed, by tenure and region",
+    "url": "https://assets.publishing.service.gov.uk/media/5a79ed4d40f0b66d161af2b0/LiveTable232_final.xls"
+   },
+   {
+    "title": "Table 255: permanent dwellings started and completed, by tenure and local enterprise partnership",
+    "url": "https://assets.publishing.service.gov.uk/media/667bf5594ae39c5e45fe4ca3/LiveTable255.ods"
+   },
+   {
+    "title": "Table 255a: permanent dwellings started and completed, by tenure and local enterprise partnership (quarterly)",
+    "url": "https://assets.publishing.service.gov.uk/media/5d94c6a540f0b64233ae9434/Discontinued-LiveTable255a.xlsx"
+   }
+  ],
+  "peeks": {
+   "Table 213: permanent dwellings started and completed, by tenure, England (quarterly)": {
+    "status": 200,
+    "bytes": 27213,
+    "type": "application/vnd.oasis.opendocument.spreadsheet",
+    "sheets": [
+     "Cover",
+     "Contents",
+     "Notes",
+     "LT_213_quarterly",
+     "LT_213_financial_year"
+    ],
+    "rows": {
+     "Cover": [
+      [
+       "Table 213: Housing supply - indicators o"
+      ],
+      [
+       "Date of publication"
+      ],
+      [
+       "24 September 2026\nNext update: December "
+      ],
+      [
+       "Background"
+      ],
+      [
+       "The 'housing supply: indicators of new s"
+      ],
+      [
+       "Definitions"
+      ],
+      [
+       "These figures are for new build dwelling"
+      ],
+      [
+       "Net additional dwellings"
+      ],
+      [
+       "New build figures from the annual 'housi"
+      ],
+      [
+       "Affordable housing"
+      ],
+      [
+       "Affordable housing, which can be for eit"
+      ],
+      [
+       "Sources and data collection"
+      ],
+      [
+       "This release takes information from four"
+      ],
+      [
+       "Technical notes"
+      ]
+     ],
+     "Contents": [
+      [
+       "Table of contents",
+       ""
+      ],
+      [
+       "This worksheet contains one table.",
+       ""
+      ],
+      [
+       "Sheet name",
+       "Sheet title"
+      ],
+      [
+       "Notes",
+       "Notes used in this workbook"
+      ],
+      [
+       "LT 213 quarterly",
+       "House building: permanent dwellings star"
+      ],
+      [
+       "LT 213 financial year",
+       "House building: permanent dwellings star"
+      ]
+     ],
+     "Notes": [
+      [
+       "Notes",
+       ""
+      ],
+      [
+       "This worksheet contains one table.",
+       ""
+      ],
+      [
+       "Note number",
+       "Note text"
+      ],
+      [
+       "[p]",
+       "These figures are provisional and subjec"
+      ],
+      [
+       "[r]",
+       "These figures have been revised."
+      ],
+      [
+       "[z]",
+       "Less than five dwellings."
+      ],
+      [
+       "[note 1]",
+       "Figures in this table are not seasonally"
+      ],
+      [
+       "[note 2]",
+       "Figures from October 2005 to March 2007 "
+      ]
+     ],
+     "LT_213_quarterly": [
+      [
+       "House building: permanent dwellings star",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "This worksheet contains one table.",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "This table contains notes, which can be ",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Source: Housing supply: indicators of ne",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Period",
+       "Private Enterprise Starts",
+       "Housing Association Starts",
+       "Local Authority Starts",
+       "All Starts",
+       "Private Enterprise Completions",
+       "Housing Association Completions",
+       "Local Authority Completions",
+       "All Completions",
+       "Notes"
+      ],
+      [
+       "1978 Q1",
+       "25880",
+       "4460",
+       "15360",
+       "45700",
+       "30230",
+       "4840",
+       "22290",
+       "57360",
+       ""
+      ],
+      [
+       "1978 Q2",
+       "39760",
+       "4810",
+       "24950",
+       "69520",
+       "32930",
+       "4980",
+       "23540",
+       "61450",
+       ""
+      ],
+      [
+       "1978 Q3",
+       "34490",
+       "4590",
+       "20270",
+       "59340",
+       "30620",
+       "5260",
+       "23280",
+       "59160",
+       ""
+      ],
+      [
+       "1978 Q4",
+       "33450",
+       "4100",
+       "14580",
+       "52130",
+       "33660",
+       "5480",
+       "24200",
+       "63340",
+       ""
+      ],
+      [
+       "1979 Q1",
+       "19060",
+       "3220",
+       "9680",
+       "31960",
+       "24810",
+       "4160",
+       "14410",
+       "43380",
+       ""
+      ],
+      [
+       "1979 Q2",
+       "33300",
+       "4130",
+       "16650",
+       "54080",
+       "27840",
+       "3450",
+       "17490",
+       "48790",
+       ""
+      ],
+      [
+       "1979 Q3",
+       "34260",
+       "3200",
+       "15380",
+       "52850",
+       "26130",
+       "3490",
+       "17540",
+       "47160",
+       ""
+      ],
+      [
+       "1979 Q4",
+       "34510",
+       "3690",
+       "13480",
+       "51690",
+       "39600",
+       "5180",
+       "25350",
+       "70130",
+       ""
+      ],
+      [
+       "1980 Q1",
+       "20470",
+       "3140",
+       "9560",
+       "33160",
+       "27730",
+       "4550",
+       "17320",
+       "49600",
+       ""
+      ]
+     ],
+     "LT_213_financial_year": [
+      [
+       "House building: permanent dwellings star",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "This worksheet contains one table.",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "This table contains notes, which can be ",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Source: Housing supply: indicators of ne",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Financial year",
+       "Private Enterprise Starts",
+       "Housing Association Starts",
+       "Local Authority Starts",
+       "All Starts",
+       "Private Enterprise Completions",
+       "Housing Association Completions",
+       "Local Authority Completions",
+       "All Completions",
+       "Notes"
+      ],
+      [
+       "1969-70",
+       "148880",
+       "9550",
+       "128880",
+       "287310",
+       "164070",
+       "7100",
+       "135700",
+       "306860",
+       ""
+      ],
+      [
+       "1970-71",
+       "148320",
+       "8110",
+       "112240",
+       "268660",
+       "153440",
+       "8180",
+       "130180",
+       "291790",
+       ""
+      ],
+      [
+       "1971-72",
+       "185080",
+       "10000",
+       "99200",
+       "294280",
+       "170820",
+       "10170",
+       "113680",
+       "294680",
+       ""
+      ],
+      [
+       "1972-73",
+       "200720",
+       "9260",
+       "90550",
+       "300520",
+       "173990",
+       "6900",
+       "91630",
+       "272520",
+       ""
+      ],
+      [
+       "1973-74",
+       "187490",
+       "10070",
+       "82450",
+       "280010",
+       "163460",
+       "8340",
+       "77920",
+       "249710",
+       ""
+      ],
+      [
+       "1974-75",
+       "89730",
+       "10990",
+       "105740",
+       "206450",
+       "121490",
+       "9260",
+       "98610",
+       "229360",
+       ""
+      ],
+      [
+       "1975-76",
+       "129780",
+       "18770",
+       "125960",
+       "274500",
+       "131480",
+       "13650",
+       "116330",
+       "261460",
+       ""
+      ],
+      [
+       "1976-77",
+       "130390",
+       "27460",
+       "121360",
+       "279210",
+       "130900",
+       "14440",
+       "118090",
+       "263430",
+       ""
+      ],
+      [
+       "1977-78",
+       "115640",
+       "26350",
+       "90750",
+       "232730",
+       "121570",
+       "24190",
+       "115840",
+       "261600",
+       ""
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "govuk:/government/statistical-data-sets/live-tables-on-net-supply-of-housing": {
+  "attachments": [
+   {
+    "title": "Table 121: components of net housing supply by region, 2010-11 (final version)",
+    "url": "https://assets.publishing.service.gov.uk/media/5a78d22640f0b62b22cbd0fa/2247037__1_.xls"
+   },
+   {
+    "title": "Table 122: housing supply; net additional dwellings, by local authority district, England",
+    "url": "https://assets.publishing.service.gov.uk/media/6b06e9b9091d49d03c56c009/Live_Table_122.ods"
+   },
+   {
+    "title": "Table 120: components of housing supply; net additional dwellings, England",
+    "url": "https://assets.publishing.service.gov.uk/media/6b06e9ae1467fac8f01bd6b6/Live_Table_120.ods"
+   },
+   {
+    "title": "Table 123: housing supply; net additional dwellings, component flows of, by local authority district, England",
+    "url": "https://assets.publishing.service.gov.uk/media/6b06e9c51467fac8f01bd6b8/Live_Table_123.ods"
+   },
+   {
+    "title": "Table 124: housing supply; communal accommodation, component flows of, by local authority district",
+    "url": "https://assets.publishing.service.gov.uk/media/6b06e9d044b16eb36a9dbece/Live_Table_124.ods"
+   },
+   {
+    "title": "Table 118: annual net additional dwellings and components, England and the regions",
+    "url": "https://assets.publishing.service.gov.uk/media/6b06e998091d49d03c56c008/Live_Table_118.ods"
+   }
+  ],
+  "peeks": {
+   "Table 120: components of housing supply; net additional dwellings, England": {
+    "status": 200,
+    "bytes": 14924,
+    "type": "application/vnd.oasis.opendocument.spreadsheet",
+    "sheets": [
+     "Cover",
+     "Contents",
+     "Notes",
+     "LT120_rounded",
+     "LT120_unrounded"
+    ],
+    "rows": {
+     "Cover": [
+      [
+       "Net Additional Dwellings, Table 120: Com"
+      ],
+      [
+       "Date of publication"
+      ],
+      [
+       "26 November 2026\nNext update: November 2"
+      ],
+      [
+       "Background"
+      ],
+      [
+       "The housing supply: net additional dwell"
+      ],
+      [
+       "Sources and data collection"
+      ],
+      [
+       "The sources of the net additions data ar"
+      ],
+      [
+       "Technical notes"
+      ],
+      [
+       "Census adjustments"
+      ],
+      [
+       "These statistics are compared against th"
+      ],
+      [
+       "Scheduled revisions"
+      ],
+      [
+       "Scheduled revisions"
+      ],
+      [
+       "Local authorities are able to revise the"
+      ],
+      [
+       "Scheduled revisions"
+      ]
+     ],
+     "Contents": [
+      [
+       "Table of contents",
+       ""
+      ],
+      [
+       "This worksheet contains 1 table.",
+       ""
+      ],
+      [
+       "Sheet name",
+       "Sheet title"
+      ],
+      [
+       "Notes",
+       "Notes used in this workbook"
+      ],
+      [
+       "LT120 rounded",
+       "Components of net housing supply, Englan"
+      ],
+      [
+       "LT120 unrounded",
+       "Components of net housing supply, Englan"
+      ]
+     ],
+     "Notes": [
+      [
+       "Notes",
+       ""
+      ],
+      [
+       "This worksheet contains 1 table.",
+       ""
+      ],
+      [
+       "Note number",
+       "Note text"
+      ],
+      [
+       "[p]",
+       "The 2025-26 figures are provisional and "
+      ],
+      [
+       "[r]",
+       "The net supply estimates for 2024-25 hav"
+      ],
+      [
+       "[x]",
+       "Data unavailable at time of publication"
+      ],
+      [
+       "[z]",
+       "Data is not applicable."
+      ],
+      [
+       "[note 1]",
+       "The breakdown of net housing supply figu"
+      ],
+      [
+       "[note 2]",
+       "New build figures from the net supply of"
+      ],
+      [
+       "[note 3]",
+       "Demolitions are subtracted from the net "
+      ],
+      [
+       "[note 4]",
+       "From 2024-25, Permitted Development Righ"
+      ]
+     ],
+     "LT120_rounded": [
+      [
+       "Components of net housing supply, Englan",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "This worksheet contains 1 table.",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "This table contains notes, which can be ",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Source: Housing supply: net additional d",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Components of net housing supply",
+       "2006-07 [note 1]",
+       "2007-08 [note 1]",
+       "2008-09",
+       "2009-10",
+       "2010-11",
+       "2011-12",
+       "2012-13",
+       "2013-14",
+       "2014-15",
+       "2015-16",
+       "2016-17",
+       "2017-18",
+       "2018-19",
+       "2019-20",
+       "2020-21",
+       "2021-22",
+       "2022-23",
+       "2023-24",
+       "2024-25 [r]",
+       "2025-26 [p]",
+       "Change 2024-25 to 2025-26 [r] [p]",
+       "Notes"
+      ],
+      [
+       "New build completions",
+       "193080",
+       "200300",
+       "157630",
+       "124200",
+       "117700",
+       "128160",
+       "118540",
+       "130340",
+       "155080",
+       "163940",
+       "183570",
+       "195390",
+       "214410",
+       "219120",
+       "191820",
+       "211660",
+       "212360",
+       "198680",
+       "190680",
+       "186640",
+       "-4050",
+       "[note 2]"
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "0",
+       "0",
+       "40",
+       "40",
+       "40",
+       "20",
+       "-20",
+       ""
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "0",
+       "0",
+       "0",
+       "40",
+       "0",
+       "100",
+       "100",
+       ""
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "0",
+       "0",
+       "0",
+       "0",
+       "10",
+       "0",
+       "-10",
+       ""
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       ""
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       ""
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "0",
+       "0",
+       "0",
+       "0",
+       "10",
+       "20",
+       "0",
+       ""
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "700",
+       "130",
+       "160",
+       "700",
+       "240",
+       "70",
+       "-170",
+       ""
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "700",
+       "130",
+       "190",
+       "770",
+       "300",
+       "210",
+       "-90",
+       ""
+      ]
+     ],
+     "LT120_unrounded": [
+      [
+       "Components of net housing supply, Englan",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "This worksheet contains 1 table.",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "This table contains notes, which can be ",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Source: Housing supply: net additional d",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Components of net housing supply",
+       "2006-07 [note 1]",
+       "2007-08 [note 1]",
+       "2008-09",
+       "2009-10",
+       "2010-11",
+       "2011-12",
+       "2012-13",
+       "2013-14",
+       "2014-15",
+       "2015-16",
+       "2016-17",
+       "2017-18",
+       "2018-19",
+       "2019-20",
+       "2020-21",
+       "2021-22",
+       "2022-23",
+       "2023-24",
+       "2024-25 [r]",
+       "2025-26 [p]",
+       "Change 2024-25 to 2025-26 [r] [p]",
+       "Notes"
+      ],
+      [
+       "New build completions",
+       "193080",
+       "200300",
+       "157630",
+       "124198",
+       "117695",
+       "128159",
+       "118536",
+       "130344",
+       "155078",
+       "163939",
+       "183571",
+       "195387",
+       "214413",
+       "219120",
+       "191819",
+       "211665",
+       "212364",
+       "198681",
+       "190685",
+       "186638",
+       "-4047",
+       "[note 2]"
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "0",
+       "0",
+       "35",
+       "37",
+       "43",
+       "21",
+       "-22",
+       ""
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "0",
+       "0",
+       "0",
+       "38",
+       "3",
+       "103",
+       "100",
+       ""
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "0",
+       "0",
+       "0",
+       "0",
+       "6",
+       "0",
+       "-6",
+       ""
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       ""
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "2",
+       "2",
+       ""
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "0",
+       "0",
+       "0",
+       "0",
+       "10",
+       "15",
+       "5",
+       ""
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "697",
+       "131",
+       "159",
+       "698",
+       "243",
+       "71",
+       "-172",
+       ""
+      ],
+      [
+       "Of which under permitted development rig",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "[x]",
+       "697",
+       "131",
+       "194",
+       "773",
+       "305",
+       "212",
+       "-93",
+       ""
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "oecd_gdp": {
+  "status": 200,
+  "head": "STRUCTURE,STRUCTURE_ID,STRUCTURE_NAME,ACTION,FREQ,Frequency of observation,ADJUSTMENT,Adjustment,REF_AREA,Reference area,SECTOR,Institutional sector,COUNTERPART_SECTOR,Counterpart institutional sector,TRANSACTION,Transaction,INSTR_ASSET,Financial instruments and non-financial assets,ACTIVITY,Economic activity,EXPENDITURE,Expenditure,UNIT_MEASURE,Unit of measure,PRICE_BASE,Price base,TRANSFORMATION,Transformation,TABLE_IDENTIFIER,Table identifier,TIME_PERIOD,Time period,OBS_VALUE,Observation value,REF_YEAR_PRICE,Price reference year,BASE_PER,Base period,CONF_STATUS,Confidentiality status,DECIMALS,Decimals,OBS_STATUS,Observation status,UNIT_MULT,Unit multiplier,CURRENCY,Currency\r\nDATAFLOW,OECD.SDD.NAD:DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD(1.1),Quarterly real GDP growth - OECD countries,I,Q,Quarterly,Y,Calendar and seasonally adjusted,JPN,Japan,S1,Total economy,S1,Total economy,B1GQ,Gross domestic product,_Z,Not applicable,_Z,Not applicable,_Z,Not applicable,PC,Percentage change,L,Chain linked volume,GY,\"Growth rate, over 1 year\",T0102,Table 0102 - GDP identity from the expenditure side,2024-Q2,,-0.37369512,,,,,,F,Free (free for publication),1,One,A,Normal value,0,Units,_Z,Not applicable\r\nDATAFLOW,OECD.SDD.NAD:DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD(1.1),Quarterly real GDP growth - OECD countries,I,Q,Quarterly,Y,Calendar and seasonally adjusted,JPN,Japan,S1,Total economy,S1,Total economy,B1GQ,Gross domestic product,_Z,Not applicable,_Z,Not applicable,_Z,Not applicable,PC"
+ },
+ "oecd_cpi": {
+  "status": 200,
+  "head": "STRUCTURE,STRUCTURE_ID,STRUCTURE_NAME,ACTION,REF_AREA,Reference area,FREQ,Frequency of observation,METHODOLOGY,Methodology,MEASURE,Measure,UNIT_MEASURE,Unit of measure,EXPENDITURE,Expenditure,ADJUSTMENT,Adjustment,TRANSFORMATION,Transformation,TIME_PERIOD,Time period,OBS_VALUE,Observation value,OBS_STATUS,Observation status,UNIT_MULT,Unit multiplier,BASE_PER,Base period,DURABILITY,Durability,DECIMALS,Decimals\r\nDATAFLOW,OECD.SDD.TPS:DSD_PRICES@DF_PRICES_ALL(1.0),\"Consumer price indices (CPIs, HICPs), COICOP 1999\",I,EA20,Euro area (20 countries),M,Monthly,N,National,CPI,Consumer price index,PA,Percent per annum,_T,Total,N,Neither seasonally adjusted nor calendar adjusted,GY,\"Growth rate, over 1 year\",2025-09,,2.2,,A,Normal value,,,,,,,2,Two\r\nDATAFLOW,OECD.SDD.TPS:DSD_PRICES@DF_PRICES_ALL(1.0),\"Consumer price indices (CPIs, HICPs), COICOP 1999\",I,EA20,Euro area (20 countries),M,Monthly,N,National,CPI,Consumer price index,PA,Percent per annum,_T,Total,N,Neither seasonally adjusted nor calendar adjusted,GY,\"Growth rate, over 1 year\",2025-08,,2,,A,Normal value,,,,,,,2,Two\r\nDATAFLOW,OECD.SDD.TPS:DSD_PRICES@DF_PRICES_ALL(1.0),\"Consumer price indices (CPIs, HICPs), COICOP 1999\",I,EA20,Euro area (20 countries),M,Monthly,N,National,CPI,Consumer price index,PA,Percent per annum,_T,Total,N,Neither seasonally adjusted nor calendar adjusted,GY,\"Growth rate, over 1 year\",2025-02,,2.3,,A,Normal value,,,,,,,2,Two\r\nDATAFLOW,OECD.SDD.TPS:DSD_PRICES@DF_PRICES_ALL(1.0),\"Consumer price indices (CPI"
+ },
+ "oecd_unemp": {
+  "status": 200,
+  "head": "STRUCTURE,STRUCTURE_ID,STRUCTURE_NAME,ACTION,REF_AREA,Reference area,MEASURE,Measure,UNIT_MEASURE,Unit of measure,TRANSFORMATION,Transformation,ADJUSTMENT,Adjustment,SEX,Sex,AGE,Age,ACTIVITY,Economic activity,FREQ,Frequency of observation,TIME_PERIOD,Time period,OBS_VALUE,Observation value,BASE_PER,Base period,OBS_STATUS,Observation status,UNIT_MULT,Unit multiplier,DECIMALS,Decimals\r\nDATAFLOW,OECD.SDD.TPS:DSD_LFS@DF_IALFS_UNE_M(1.0),Monthly unemployment rates,I,JPN,Japan,UNE_LF_M,Monthly unemployment rate,PT_LF_SUB,Percentage of labour force in the same subgroup,_Z,Not applicable,Y,Calendar and seasonally adjusted,_T,Total,Y_GE15,15 years or over,_Z,Not applicable,M,Monthly,2025-03,,2.5,,,,A,Normal value,0,Units,1,One\r\nDATAFLOW,OECD.SDD.TPS:DSD_LFS@DF_IALFS_UNE_M(1.0),Monthly unemployment rates,I,JPN,Japan,UNE_LF_M,Monthly unemployment rate,PT_LF_SUB,Percentage of labour force in the same subgroup,_Z,Not applicable,Y,Calendar and seasonally adjusted,_T,Total,Y_GE15,15 years or over,_Z,Not applicable,M,Monthly,2025-02,,2.4,,,,A,Normal value,0,Units,1,One\r\nDATAFLOW,OECD.SDD.TPS:DSD_LFS@DF_IALFS_UNE_M(1.0),Monthly unemployment rates,I,GBR,United Kingdom,UNE_LF_M,Monthly unemployment rate,PT_LF_SUB,Percentage of labour force in the same subgroup,_Z,Not applicable,Y,Calendar and seasonally adjusted,_T,Total,Y_GE15,15 years or over,_Z,Not applicable,M,Monthly,2026-04,,4.9,,,,A,Normal value,0,Units,1,One\r\nDATAFLOW,OECD.SDD.TPS:DSD_LFS@DF_IALFS_UNE_M(1.0),Monthly unemployment rates,I"
+ },
+ "oecd_10y": {
+  "status": 200,
+  "head": "STRUCTURE,STRUCTURE_ID,STRUCTURE_NAME,ACTION,REF_AREA,Reference area,FREQ,Frequency of observation,MEASURE,Measure,UNIT_MEASURE,Unit of measure,ACTIVITY,Economic activity,ADJUSTMENT,Adjustment,TRANSFORMATION,Transformation,TIME_HORIZ,Time horizon,METHODOLOGY,Calculation methodology,TIME_PERIOD,Time period,OBS_VALUE,Observation value,OBS_STATUS,Observation status,UNIT_MULT,Unit multiplier,DECIMALS,Decimals,BASE_PER,Base period\r\nDATAFLOW,OECD.SDD.STES:DSD_STES@DF_FINMARK(4.0),Financial market,I,FRA,France,M,Monthly,IRLT,Long-term interest rates,PA,Percent per annum,_Z,Not applicable,_Z,Not applicable,_Z,Not applicable,_Z,Not applicable,N,National,2026-07,,3.8853,,A,Normal value,0,Units,2,Two,,\r\nDATAFLOW,OECD.SDD.STES:DSD_STES@DF_FINMARK(4.0),Financial market,I,FRA,France,M,Monthly,IRLT,Long-term interest rates,PA,Percent per annum,_Z,Not applicable,_Z,Not applicable,_Z,Not applicable,_Z,Not applicable,N,National,2026-06,,3.671,,A,Normal value,0,Units,2,Two,,\r\nDATAFLOW,OECD.SDD.STES:DSD_STES@DF_FINMARK(4.0),Financial market,I,USA,United States,M,Monthly,IRLT,Long-term interest rates,PA,Percent per annum,_Z,Not applicable,_Z,Not applicable,_Z,Not applicable,_Z,Not applicable,N,National,2025-12,,4.14,,A,Normal value,0,Units,2,Two,,\r\nDATAFLOW,OECD.SDD.STES:DSD_STES@DF_FINMARK(4.0),Financial market,I,USA,United States,M,Monthly,IRLT,Long-term interest rates,PA,Percent per annum,_Z,Not applicable,_Z,Not applicable,_Z,Not applicable,_Z,Not applicable,N,National,2025-11,,4.09,,A,Normal"
+ },
+ "bis_policy": {
+  "status": 200,
+  "head": "FREQ,REF_AREA,UNIT_MEASURE,UNIT_MULT,TIME_FORMAT,COMPILATION,DECIMALS,SOURCE_REF,SUPP_INFO_BREAKS,TITLE,TIME_PERIOD,OBS_VALUE,OBS_STATUS,OBS_CONF,OBS_PRE_BREAK\nM,CA,368,0,,\"From 1 Jun 1994 onwards: Central Bank target, overnight rate; from 27 Jul 1960 to 31 May 1994: official bank rate.\",4,Bank of Canada,\"In Jun 1994 the Bank of Canada (BoC) began shifting emphasis from the bank rate to the target for the overnight rate as its key monetary policy instrument. In Feb 1999 the target for the overnight rate was defined as the midpoint of the band, or 25 basis points below the bank rate. In May 2001 the BoC began emphasizing the target as its key interest rate in its communications with the public.\", Central bank policy rates - Canada - Monthly - End of period,2025-01,3,A,F,\nM,CA,368,0,,\"From 1 Jun 1994 onwards: Central Bank target, overnight rate; from 27 Jul 1960 to 31 May 1994: official bank rate.\",4,Bank of Canada,\"In Jun 1994 the Bank of Canada (BoC) began shifting emphasis from the bank rate to the target for the overnight rate as its key monetary policy instrument. In Feb 1999 the target for the overnight rate was defined as the midpoint of the band, or 25 basis points below the bank rate. In May 2001 the BoC began emphasizing the target as its key interest rate in its communications with the public.\", Central bank policy rates - Canada - Monthly - End of period,2025-02,3,A,F,\nM,CA,368,0,,\"From 1 Jun 1994 onwards: Central Bank target, overnight rate; from 27 Jul 1960 to 31 "
+ }
+}
