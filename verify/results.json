@@ -1,0 +1,624 @@
+{
+  "run_at": "2026-12-08T15:25:56.765765+00:00",
+  "ons": [
+    {
+      "indicator": "Real GDP growth q/q",
+      "code": "IHYQ",
+      "expected_dataset": "QNA",
+      "uri": "/economy/grossdomesticproductgdp/timeseries/ihyq/qna",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=ihyq -> 200"
+      ],
+      "title": "Gross Domestic Product: Quarter on Quarter growth: CVM SA %",
+      "unit": "%",
+      "frequency": "quarters",
+      "count": 285,
+      "first": "1955 Q2",
+      "latest": "2026 Q2",
+      "latest_value": "0.5",
+      "release_date": "2026-09-29T23:00:00.000Z"
+    },
+    {
+      "indicator": "Real GDP growth y/y",
+      "code": "IHYR",
+      "expected_dataset": "QNA",
+      "uri": "/economy/grossdomesticproductgdp/timeseries/ihyr/qna",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=ihyr -> 200"
+      ],
+      "title": "Gross Domestic Product: q-on-q4 growth rate CVM SA %",
+      "unit": "%",
+      "frequency": "quarters",
+      "count": 282,
+      "first": "1956 Q1",
+      "latest": "2026 Q2",
+      "latest_value": "1.4",
+      "release_date": "2026-09-29T23:00:00.000Z"
+    },
+    {
+      "indicator": "Monthly GDP index",
+      "code": "ECY2",
+      "expected_dataset": "MGDP",
+      "uri": "/economy/grossdomesticproductgdp/timeseries/ecy2/mgdp",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=ecy2 -> 200"
+      ],
+      "title": "Gross Value Added - Monthly (Index 1dp) :CVM SA",
+      "unit": "",
+      "frequency": "months",
+      "count": 357,
+      "first": "1997 JAN",
+      "latest": "2026 SEP",
+      "latest_value": "103.3",
+      "release_date": "2026-11-12T00:00:00.000Z"
+    },
+    {
+      "indicator": "Services output index",
+      "code": "S2KU",
+      "expected_dataset": "MGDP",
+      "uri": "/economy/economicoutputandproductivity/output/timeseries/s2ku/ios1",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=s2ku -> 200"
+      ],
+      "title": "IoS: Services: Index-1dp",
+      "unit": "",
+      "frequency": "months",
+      "count": 357,
+      "first": "1997 JAN",
+      "latest": "2026 SEP",
+      "latest_value": "103.8",
+      "release_date": "2026-11-12T00:00:00.000Z"
+    },
+    {
+      "indicator": "Industrial production index",
+      "code": "K222",
+      "expected_dataset": "DIOP",
+      "uri": "/economy/economicoutputandproductivity/output/timeseries/k222/diop",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=k222 -> 200"
+      ],
+      "title": "IOP: B-E: PRODUCTION: CVMSA",
+      "unit": "Index, base year = 100",
+      "frequency": "months",
+      "count": 945,
+      "first": "1948 JAN",
+      "latest": "2026 SEP",
+      "latest_value": "101.4",
+      "release_date": "2026-11-12T00:00:00.000Z"
+    },
+    {
+      "indicator": "CPI annual rate",
+      "code": "D7G7",
+      "expected_dataset": "MM23",
+      "uri": "/economy/inflationandpriceindices/timeseries/d7g7/mm23",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=d7g7 -> 200"
+      ],
+      "title": "CPI ANNUAL RATE 00: ALL ITEMS 2015=100",
+      "unit": "%",
+      "frequency": "months",
+      "count": 454,
+      "first": "1989 JAN",
+      "latest": "2026 OCT",
+      "latest_value": "3.6",
+      "release_date": "2026-11-18T00:00:00.000Z"
+    },
+    {
+      "indicator": "CPIH annual rate",
+      "code": "L55O",
+      "expected_dataset": "MM23",
+      "uri": "/economy/inflationandpriceindices/timeseries/l55o/mm23",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=l55o -> 200"
+      ],
+      "title": "CPIH ANNUAL RATE 00: ALL ITEMS 2015=100",
+      "unit": "%",
+      "frequency": "months",
+      "count": 454,
+      "first": "1989 JAN",
+      "latest": "2026 OCT",
+      "latest_value": "3.7",
+      "release_date": "2026-11-18T00:00:00.000Z"
+    },
+    {
+      "indicator": "Core CPI annual rate",
+      "code": "DKO8",
+      "expected_dataset": "MM23",
+      "uri": "/economy/inflationandpriceindices/timeseries/dko8/mm23",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=dko8 -> 200"
+      ],
+      "title": "CPI 12mth: Excluding Energy, food, alcoholic beverages & tobacco 2015=100",
+      "unit": "%",
+      "frequency": "months",
+      "count": 454,
+      "first": "1989 JAN",
+      "latest": "2026 OCT",
+      "latest_value": "2.8",
+      "release_date": "2026-11-18T00:00:00.000Z"
+    },
+    {
+      "indicator": "Services CPI annual rate",
+      "code": "D7NN",
+      "expected_dataset": "MM23",
+      "uri": "/economy/inflationandpriceindices/timeseries/d7nn/mm23",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=d7nn -> 200"
+      ],
+      "title": "CPI ANNUAL RATE: Services 2015=100",
+      "unit": "%",
+      "frequency": "months",
+      "count": 454,
+      "first": "1989 JAN",
+      "latest": "2026 OCT",
+      "latest_value": "3.7",
+      "release_date": "2026-11-18T00:00:00.000Z"
+    },
+    {
+      "indicator": "RPI annual rate",
+      "code": "CZBH",
+      "expected_dataset": "MM23",
+      "uri": "/economy/inflationandpriceindices/timeseries/czbh/mm23",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=czbh -> 200"
+      ],
+      "title": "RPI All Items: Percentage change over 12 months: Jan 1987=100",
+      "unit": "%",
+      "frequency": "months",
+      "count": 941,
+      "first": "1948 JUN",
+      "latest": "2026 OCT",
+      "latest_value": "4.2",
+      "release_date": "2026-11-18T00:00:00.000Z"
+    },
+    {
+      "indicator": "Regular pay growth 3m y/y",
+      "code": "KAI9",
+      "expected_dataset": "LMS",
+      "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=kai9 -> 200"
+      ],
+      "title": "AWE: Whole Economy Year on Year Three Month Average Growth (%): Seasonally Adjusted Regular Pay Excluding Arrears",
+      "unit": "%",
+      "frequency": "months",
+      "count": 307,
+      "first": "2001 MAR",
+      "latest": "2026 SEP",
+      "latest_value": "3.5",
+      "release_date": "2026-11-17T00:00:00.000Z"
+    },
+    {
+      "indicator": "Total pay growth 3m y/y",
+      "code": "KAC3",
+      "expected_dataset": "LMS",
+      "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kac3/lms",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=kac3 -> 200"
+      ],
+      "title": "AWE: Whole Economy Year on Year Three Month Average Growth (%): Seasonally Adjusted Total Pay Excluding Arrears",
+      "unit": "%",
+      "frequency": "months",
+      "count": 307,
+      "first": "2001 MAR",
+      "latest": "2026 SEP",
+      "latest_value": "3.6",
+      "release_date": "2026-11-17T00:00:00.000Z"
+    },
+    {
+      "indicator": "Unemployment rate 16+",
+      "code": "MGSX",
+      "expected_dataset": "LMS",
+      "uri": "/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=mgsx -> 200"
+      ],
+      "title": "Unemployment rate (aged 16 and over, seasonally adjusted): %",
+      "unit": "%",
+      "frequency": "months",
+      "count": 667,
+      "first": "1971 FEB",
+      "latest": "2026 AUG",
+      "latest_value": "4.6",
+      "release_date": "2026-11-17T00:00:00.000Z"
+    },
+    {
+      "indicator": "Employment rate 16-64",
+      "code": "LF24",
+      "expected_dataset": "LMS",
+      "uri": "/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/lf24/lms",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=lf24 -> 200"
+      ],
+      "title": "Employment rate (aged 16 to 64, seasonally adjusted): %",
+      "unit": "%",
+      "frequency": "months",
+      "count": 667,
+      "first": "1971 FEB",
+      "latest": "2026 AUG",
+      "latest_value": "75.4",
+      "release_date": "2026-11-17T00:00:00.000Z"
+    },
+    {
+      "indicator": "Inactivity rate 16-64",
+      "code": "LF2S",
+      "expected_dataset": "LMS",
+      "uri": "/employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf2s/lms",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=lf2s -> 200"
+      ],
+      "title": "LFS: Economic inactivity rate: UK: All: Aged 16-64: %: SA",
+      "unit": "%",
+      "frequency": "months",
+      "count": 667,
+      "first": "1971 FEB",
+      "latest": "2026 AUG",
+      "latest_value": "20.8",
+      "release_date": "2026-11-17T00:00:00.000Z"
+    },
+    {
+      "indicator": "Vacancies",
+      "code": "AP2Y",
+      "expected_dataset": "LMS",
+      "uri": "/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ap2y/lms",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=ap2y -> 200"
+      ],
+      "title": "UK Vacancies (thousands) - Total",
+      "unit": "",
+      "frequency": "months",
+      "count": 305,
+      "first": "2001 MAY",
+      "latest": "2026 SEP",
+      "latest_value": "690",
+      "release_date": "2026-11-17T00:00:00.000Z"
+    },
+    {
+      "indicator": "Claimant count",
+      "code": "BCJD",
+      "expected_dataset": "LMS",
+      "uri": "/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/bcjd/lms",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=bcjd -> 200"
+      ],
+      "title": "Total Claimant count SA (UK) - thousands",
+      "unit": "",
+      "frequency": "months",
+      "count": 553,
+      "first": "1971 JAN",
+      "latest": "2017 JAN",
+      "latest_value": "745.0",
+      "release_date": "2017-02-15T00:00:00.000Z"
+    },
+    {
+      "indicator": "PSNB ex banks",
+      "code": "J5II",
+      "expected_dataset": "PUSF",
+      "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/j5ii/pusf",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=j5ii -> 200"
+      ],
+      "title": "PS: Net Borrowing (excluding public sector banks): \u00a3m: CPNSA",
+      "unit": "m",
+      "frequency": "months",
+      "count": 406,
+      "first": "1993 JAN",
+      "latest": "2026 OCT",
+      "latest_value": "-17036",
+      "release_date": "2026-11-20T00:00:00.000Z"
+    },
+    {
+      "indicator": "PSND ex banks % GDP",
+      "code": "HF6X",
+      "expected_dataset": "PUSF",
+      "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/hf6x/pusf",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=hf6x -> 200"
+      ],
+      "title": "PS: Net Debt (excluding public sector banks) as a % of GDP: NSA",
+      "unit": "%",
+      "frequency": "months",
+      "count": 404,
+      "first": "1993 MAR",
+      "latest": "2026 OCT",
+      "latest_value": "95.8",
+      "release_date": "2026-11-20T00:00:00.000Z"
+    },
+    {
+      "indicator": "Retail sales volume",
+      "code": "J5EK",
+      "expected_dataset": "DRSI",
+      "uri": "/businessindustryandtrade/retailindustry/timeseries/j5ek/drsi",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=j5ek -> 200"
+      ],
+      "title": "RSI:Volume Seasonally Adjusted:All Retailers inc fuel:All Business Index",
+      "unit": "Index, base year = 100",
+      "frequency": "months",
+      "count": 370,
+      "first": "1996 JAN",
+      "latest": "2026 OCT",
+      "latest_value": "103.6",
+      "release_date": "2026-11-20T00:00:00.000Z"
+    },
+    {
+      "indicator": "Household saving ratio",
+      "code": "NRJS",
+      "expected_dataset": "UKEA",
+      "uri": "/economy/grossdomesticproductgdp/timeseries/nrjs/ukea",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=nrjs -> 200"
+      ],
+      "title": "HH & NPISH (S.14 + S.15): Households' & NPISH saving ratio (per cent): Current price: \u00a3m: SA",
+      "unit": "",
+      "frequency": "quarters",
+      "count": 254,
+      "first": "1963 Q1",
+      "latest": "2026 Q2",
+      "latest_value": "9.0",
+      "release_date": "2026-09-29T23:00:00.000Z"
+    },
+    {
+      "indicator": "Trade balance",
+      "code": "IKBJ",
+      "expected_dataset": "MRET",
+      "uri": "/economy/nationalaccounts/balanceofpayments/timeseries/ikbj/mret",
+      "discovery": [
+        "https://api.beta.ons.gov.uk/v1/search?content_type=timeseries&cdids=ikbj -> 200"
+      ],
+      "title": "Total Trade (TT): WW: Balance: BOP: CP: SA",
+      "unit": "m",
+      "frequency": "months",
+      "count": 357,
+      "first": "1997 JAN",
+      "latest": "2026 SEP",
+      "latest_value": "-5134",
+      "release_date": "2026-11-12T00:00:00.000Z"
+    }
+  ],
+  "boe": [
+    {
+      "indicator": "Bank Rate",
+      "code": "IUDBEDR",
+      "title_block": "SERIES,DESCRIPTION\nIUDBEDR,Official Bank Rate\n",
+      "count": 5542,
+      "first": "04 Jan 2005",
+      "latest": "07 Dec 2026",
+      "latest_value": "4"
+    },
+    {
+      "indicator": "SONIA",
+      "code": "IUDSOIA",
+      "title_block": "SERIES,DESCRIPTION\nIUDSOIA,Daily Sterling overnight index average (SONIA) rate\n",
+      "count": 5541,
+      "first": "04 Jan 2005",
+      "latest": "04 Dec 2026",
+      "latest_value": "3.9865"
+    },
+    {
+      "indicator": "5-year gilt par yield",
+      "code": "IUDSNPY",
+      "title_block": "SERIES,DESCRIPTION\nIUDSNPY,Yield from British Government Securities - 5 year Nominal Par Yield\n",
+      "count": 5541,
+      "first": "04 Jan 2005",
+      "latest": "04 Dec 2026",
+      "latest_value": "4.8622"
+    },
+    {
+      "indicator": "10-year gilt par yield",
+      "code": "IUDMNPY",
+      "title_block": "SERIES,DESCRIPTION\nIUDMNPY,Yield from British Government Securities - 10 year Nominal Par Yield\n",
+      "count": 5541,
+      "first": "04 Jan 2005",
+      "latest": "04 Dec 2026",
+      "latest_value": "5.1501"
+    },
+    {
+      "indicator": "Sterling ERI",
+      "code": "XUDLBK67",
+      "title_block": "SERIES,DESCRIPTION\nXUDLBK67,Effective exchange rate index - Sterling (Jan 2005 = 100)\n",
+      "count": 5542,
+      "first": "04 Jan 2005",
+      "latest": "07 Dec 2026",
+      "latest_value": "85.1274"
+    },
+    {
+      "indicator": "GBP/USD",
+      "code": "XUDLUSS",
+      "title_block": "SERIES,DESCRIPTION\nXUDLUSS,Spot exchange rate - US $ into Sterling\n",
+      "count": 5542,
+      "first": "04 Jan 2005",
+      "latest": "07 Dec 2026",
+      "latest_value": "1.2994"
+    },
+    {
+      "indicator": "GBP/EUR",
+      "code": "XUDLERS",
+      "title_block": "SERIES,DESCRIPTION\nXUDLERS,Spot exchange rate - Euro into Sterling\n",
+      "count": 5542,
+      "first": "04 Jan 2005",
+      "latest": "07 Dec 2026",
+      "latest_value": "1.1958"
+    },
+    {
+      "indicator": "Mortgage approvals for house purchase",
+      "code": "LPMVTVX",
+      "title_block": "SERIES,DESCRIPTION\nLPMVTVX,Monthly number of total sterling approvals for house purchase to individuals seasonally adjusted\n",
+      "count": 262,
+      "first": "31 Jan 2005",
+      "latest": "31 Oct 2026",
+      "latest_value": "54419"
+    },
+    {
+      "indicator": "Quoted 2y fixed 75% LTV",
+      "code": "IUMBV34",
+      "title_block": "SERIES,DESCRIPTION\nIUMBV34,Monthly interest rate of UK monetary financial institutions (excl. Central Bank) sterling 2 year (75% LTV) fixed rate mortgage to households (in percent) not seasonally adjusted\n",
+      "count": 263,
+      "first": "31 Jan 2005",
+      "latest": "30 Nov 2026",
+      "latest_value": "5.3"
+    },
+    {
+      "indicator": "Quoted 5y fixed 75% LTV (candidate)",
+      "code": "IUMBV42",
+      "title_block": "SERIES,DESCRIPTION\nIUMBV42,Monthly interest rate of UK monetary financial institutions (excl. Central Bank) sterling 5 year (75% LTV) fixed rate mortgage to households (in percent) not seasonally adjusted\n",
+      "count": 263,
+      "first": "31 Jan 2005",
+      "latest": "30 Nov 2026",
+      "latest_value": "5.17"
+    }
+  ],
+  "ons_searches": {
+    "construction output all work volume": [],
+    "GDP per head chained volume": [
+      {
+        "cdid": "CRYF",
+        "dataset": "BB",
+        "title": "Households: Adjusted net disposable income, per head: Chained volume measure \u00a3: Seasonally adjusted",
+        "uri": "/economy/grossdomesticproductgdp/timeseries/cryf/bb"
+      },
+      {
+        "cdid": "CRYB",
+        "dataset": "BB",
+        "title": "Households: Adjusted gross disposable income, per head: Chained volume measure \u00a3: Seasonally adjusted",
+        "uri": "/economy/grossdomesticproductgdp/timeseries/cryb/bb"
+      },
+      {
+        "cdid": "CRYB",
+        "dataset": "UKEA",
+        "title": "Households: Adjusted gross disposable income, per head: Chained volume measure \u00a3: Seasonally adjusted",
+        "uri": "/economy/grossdomesticproductgdp/timeseries/cryb/ukea"
+      },
+      {
+        "cdid": "CRXW",
+        "dataset": "UKEA",
+        "title": "Households: Real disposable Income, per head: Chained volume measure (reference year = 2024) \u00a3: Not seasonally adjusted",
+        "uri": "/economy/grossdomesticproductgdp/timeseries/crxw/ukea"
+      },
+      {
+        "cdid": "CRXX",
+        "dataset": "UKEA",
+        "title": "Households: Real disposable Income, per head: Chained volume measure (reference year = 2024) \u00a3: Seasonally adjusted",
+        "uri": "/economy/grossdomesticproductgdp/timeseries/crxx/ukea"
+      },
+      {
+        "cdid": "CRXW",
+        "dataset": "BB",
+        "title": "Households: Real disposable Income, per head: Chained volume measure (reference year = 2024) \u00a3: Not seasonally adjusted",
+        "uri": "/economy/grossdomesticproductgdp/timeseries/crxw/bb"
+      },
+      {
+        "cdid": "CRYJ",
+        "dataset": "BB",
+        "title": "Households: Final consumption expenditure per head: Chained volume measure (reference year = 2024) \u00a3: Seasonally adjusted",
+        "uri": "/economy/grossdomesticproductgdp/timeseries/cryj/bb"
+      },
+      {
+        "cdid": "CRYN",
+        "dataset": "UKEA",
+        "title": "Households: Adjusted individual consumption per head: Chained volume measure (reference year = 2024) \u00a3: Seasonally adjusted",
+        "uri": "/economy/grossdomesticproductgdp/timeseries/cryn/ukea"
+      }
+    ],
+    "real average weekly earnings regular pay": [
+      {
+        "cdid": "A2FC",
+        "dataset": "LMS",
+        "title": "AWE: Whole Economy Real Terms Level (\u00a3): Seasonally Adjusted Regular Pay",
+        "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/a2fc/lms"
+      },
+      {
+        "cdid": "A2FC",
+        "dataset": "EMP",
+        "title": "AWE: Whole Economy Real Terms Level (\u00a3): Seasonally Adjusted Regular Pay",
+        "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/a2fc/emp"
+      },
+      {
+        "cdid": "A2F8",
+        "dataset": "EMP",
+        "title": "AWE: Whole Economy Real Terms Index: Seasonally Adjusted Regular Pay",
+        "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/a2f8/emp"
+      },
+      {
+        "cdid": "K5AN",
+        "dataset": "EMP",
+        "title": "AWE: Real Estate Activities Index: Non Seasonally Adjusted Regular Pay Including Arrears",
+        "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/k5an/emp"
+      },
+      {
+        "cdid": "K5DL",
+        "dataset": "EMP",
+        "title": "AWE: Services Level (\u00a3): Seasonally Adjusted Regular Pay Excluding Arrears",
+        "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/k5dl/emp"
+      },
+      {
+        "cdid": "K5DL",
+        "dataset": "LMS",
+        "title": "AWE: Services Level (\u00a3): Seasonally Adjusted Regular Pay Excluding Arrears",
+        "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/k5dl/lms"
+      },
+      {
+        "cdid": "A2FA",
+        "dataset": "LMS",
+        "title": "AWE: Whole Economy Real Terms Year on Year three Month Growth (%): Seasonally Adjusted Regular Pay",
+        "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/a2fa/lms"
+      },
+      {
+        "cdid": "K54R",
+        "dataset": "EMP",
+        "title": "AWE: Manufacturing Index: Seasonally Adjusted Regular Pay Excluding Arrears",
+        "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/k54r/emp"
+      }
+    ],
+    "public sector debt interest central government": [
+      {
+        "cdid": "RNEV",
+        "dataset": "UKEA",
+        "title": "Central Government: Interest: CP SA",
+        "uri": "/economy/grossdomesticproductgdp/timeseries/rnev/ukea"
+      },
+      {
+        "cdid": "NSRN",
+        "dataset": "EDP1",
+        "title": "Public sector finances: Central Government: Depreciation: \u00a3m: CPNSA",
+        "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/nsrn/edp1"
+      },
+      {
+        "cdid": "NSRN",
+        "dataset": "PUSF",
+        "title": "Public sector finances: Central Government: Depreciation: \u00a3m: CPNSA",
+        "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/nsrn/pusf"
+      },
+      {
+        "cdid": "NSRN",
+        "dataset": "CAPSTK",
+        "title": "Public sector finances: Central Government: Depreciation: \u00a3m: CPNSA",
+        "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/nsrn/capstk"
+      },
+      {
+        "cdid": "NSRN",
+        "dataset": "BB",
+        "title": "Public sector finances: Central Government: Depreciation: \u00a3m: CPNSA",
+        "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/nsrn/bb"
+      },
+      {
+        "cdid": "NSRN",
+        "dataset": "EDP",
+        "title": "Public sector finances: Central Government: Depreciation: \u00a3m: CPNSA",
+        "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/nsrn/edp"
+      },
+      {
+        "cdid": "NSRN",
+        "dataset": "EDP4",
+        "title": "Public sector finances: Central Government: Depreciation: \u00a3m: CPNSA",
+        "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/nsrn/edp4"
+      },
+      {
+        "cdid": "NSRN",
+        "dataset": "EDP3",
+        "title": "Public sector finances: Central Government: Depreciation: \u00a3m: CPNSA",
+        "uri": "/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/nsrn/edp3"
+      }
+    ]
+  }
+}
