@@ -21,11 +21,6 @@
    "title": "General Government:Difference between interest accured & interest paid EDPTABLE3"
   },
   {
-   "cdid": "KGS4",
-   "dataset_id": "QNA",
-   "title": "Interest annual growth rate %                                           "
-  },
-  {
    "cdid": "NRKB",
    "dataset_id": "BB",
    "title": "ESA:GG:Uses:D.41 Interest total - nsa"
@@ -36,14 +31,19 @@
    "title": "Interest one quarter growth rate %                                      "
   },
   {
-   "cdid": "D69U",
+   "cdid": "KGS4",
    "dataset_id": "QNA",
-   "title": "Total CG interest on Reserves"
+   "title": "Interest annual growth rate %                                           "
   },
   {
    "cdid": "ROCG",
    "dataset_id": "QNA",
    "title": "PR: Interest: CP: SA \u00a3m                                                 "
+  },
+  {
+   "cdid": "D69U",
+   "dataset_id": "QNA",
+   "title": "Total CG interest on Reserves"
   },
   {
    "cdid": "ANSX",
@@ -61,14 +61,14 @@
    "title": "ESA:GG:Uses:D.41 Interest total - nsa"
   },
   {
-   "cdid": "CUEM",
-   "dataset_id": "QNA",
-   "title": "Gilts interest - net market flows"
-  },
-  {
    "cdid": "RNEV",
    "dataset_id": "UKEA",
    "title": "Central Government: Interest: CP SA"
+  },
+  {
+   "cdid": "CUEM",
+   "dataset_id": "QNA",
+   "title": "Gilts interest - net market flows"
   },
   {
    "cdid": "RNTI",
@@ -88,11 +88,6 @@
    "title": "GG: Interest & dividends (net) from public sector: \u00a3m CPNSA"
   },
   {
-   "cdid": "KB3E",
-   "dataset_id": "PUSF",
-   "title": "PS: Interest & dividends (net) from public sector: \u00a3m CPNSA"
-  },
-  {
    "cdid": "MU73",
    "dataset_id": "PUSF",
    "title": "BoE: Interest & dividends (net) from public sector: \u00a3m CPNSA"
@@ -103,19 +98,24 @@
    "title": "CG: Interest & dividends (net) from public sector: \u00a3m CPNSA"
   },
   {
+   "cdid": "KB3E",
+   "dataset_id": "PUSF",
+   "title": "PS: Interest & dividends (net) from public sector: \u00a3m CPNSA"
+  },
+  {
    "cdid": "ANRW",
    "dataset_id": "PUSF",
    "title": "PC: Interest & dividends (net) from public sector (D41&D42): \u00a3m CPNSA"
   },
   {
-   "cdid": "ANPZ",
-   "dataset_id": "PUSF",
-   "title": "LG: Current receipts: Interest and dividends (net) from public sector: \u00a3m CPNSA"
-  },
-  {
    "cdid": "JEJW",
    "dataset_id": "PUSF",
    "title": "Public Sector: Net capital transfers (payable) (D.9n): \u00a3m: CP: NSA"
+  },
+  {
+   "cdid": "ANPZ",
+   "dataset_id": "PUSF",
+   "title": "LG: Current receipts: Interest and dividends (net) from public sector: \u00a3m CPNSA"
   },
   {
    "cdid": "JW2M",
